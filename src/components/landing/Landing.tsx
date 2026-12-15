@@ -61,10 +61,9 @@ function LandingInner() {
         end: "max",
         onUpdate(self) {
           const y = self.scroll();
-          if (y < 24) setNav("top");
-          else if (self.direction === 1 && y > 180) setNav("compact");
-          else if (self.direction === -1) setNav("sticky");
-          else if (navState === "top") setNav("sticky");
+          // Filter row lives only at the very top; once the page scrolls, the nav stays compact
+          // (logo, links, bag) in both directions.
+          setNav(y < 24 ? "top" : "compact");
         },
       });
 
