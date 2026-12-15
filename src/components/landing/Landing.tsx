@@ -14,6 +14,7 @@ import { Seasonal } from "./Seasonal";
 import { Footer } from "./Footer";
 import { CartProvider, useCart } from "../shop/cart";
 import { attachMagnets } from "../ui/magnet";
+import { flyToBag } from "../shop/flyToBag";
 
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, useGSAP);
 
@@ -457,7 +458,10 @@ function LandingInner() {
 
   // Hero glass card: the bag only reacts once the cart has really accepted it.
   const onAddToBag = useCallback(() => {
-    cart.add({ id: "hero-pick", name: "Alvee Instant", price: 129000 }).catch(() => {
+    cart
+      .add({ id: "hero-pick", name: "Alvee Instant", price: 129000 })
+      .then(() => flyToBag(document.querySelector(".glass-card__add")))
+      .catch(() => {
       const btn = document.querySelector(".glass-card__add");
       if (btn) gsap.fromTo(btn, { x: -4 }, { x: 0, duration: 0.4, ease: "elastic.out(1, 0.3)" });
     });

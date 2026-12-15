@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { flightDelay } from "../shop/flyToBag";
 import { useCart } from "../shop/cart";
 import { usePillIndicator } from "../ui/usePillIndicator";
 
@@ -84,7 +85,8 @@ export function Header() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const icon = bagRef.current.querySelector("img");
     const badge = bagRef.current.querySelector(".bag-badge");
-    const tl = gsap.timeline();
+    // wait for a flying product photo (if any) to land before the bag reacts
+    const tl = gsap.timeline({ delay: flightDelay() / 1000 });
     tl.fromTo(icon, { scale: 1 }, { scale: 1.2, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out" });
     if (badge) tl.fromTo(badge, { scale: 0.4 }, { scale: 1, duration: 0.45, ease: "back.out(3)" }, 0.08);
     return () => {

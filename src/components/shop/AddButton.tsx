@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useCart, type CartProduct } from "./cart";
+import { flyToBag } from "./flyToBag";
 
 type State = "idle" | "loading" | "done" | "error";
 
@@ -13,13 +14,15 @@ export function AddButton({ product, className = "" }: { product: CartProduct; c
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
-  const onClick = async (e: React.MouseEvent) => {
+  const onClick = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
+    const btn = e.currentTarget;
     if (state === "loading") return;
     window.clearTimeout(timer.current);
     setState("loading");
     try {
       await add(product);
+      flyToBag(btn);
       setState("done");
       timer.current = window.setTimeout(() => setState("idle"), 1800);
     } catch {

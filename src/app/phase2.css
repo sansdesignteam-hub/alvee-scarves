@@ -435,6 +435,8 @@
   --bg-skew: -5.3deg;
 }
 .fcard__stage {
+  transform: skewX(var(--sk, 0deg));
+  transform-origin: 50% 100%;
   /* the stage is always the tall height, so the row (and everything under it) never
      changes size while cards grow and settle; only the photo and backdrop move inside */
   position: relative;

@@ -200,6 +200,35 @@ export function Featured() {
     };
   }, [hold]);
 
+  /* ── Carousel "weight": cards lean slightly into the direction of travel, proportional
+        to the track's speed, then settle upright. Drives a CSS variable only, so it never
+        fights the hover/drag transforms. ── */
+  useEffect(() => {
+    const t = track.current;
+    if (!t || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let last = Number(gsap.getProperty(t, "x"));
+    let sk = 0;
+    const tick = () => {
+      const x = Number(gsap.getProperty(t, "x"));
+      const v = x - last;
+      last = x;
+      const target = gsap.utils.clamp(-2.5, 2.5, -v * 0.12);
+      const next = sk + (target - sk) * 0.14;
+      if (Math.abs(next - sk) < 0.002 && Math.abs(next) < 0.01) {
+        if (sk !== 0) t.style.setProperty("--sk", "0deg");
+        sk = 0;
+        return;
+      }
+      sk = next;
+      t.style.setProperty("--sk", `${sk.toFixed(3)}deg`);
+    };
+    gsap.ticker.add(tick);
+    return () => {
+      gsap.ticker.remove(tick);
+      t.style.removeProperty("--sk");
+    };
+  }, []);
+
   /* ── Pointer drag / swipe with snap; suppress clicks after a drag ── */
   useEffect(() => {
     const t = track.current;
