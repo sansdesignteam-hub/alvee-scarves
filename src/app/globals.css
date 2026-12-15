@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+:root {
+  --k: 1;
+  --ink: #050505;
+  --muted: #6d6d6d;
+  --body: #444444;
+  --orange: #ed3500;
+  --hero-bg: #fefefe;
+  --section-bg: #fafafa;
+  --pill: #f3f3f3;
+  --ease-hover: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-sans: var(--font-satoshi), "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+}
+
+@theme inline {
+  --font-sans: var(--font-satoshi), "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--hero-bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+.serif-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Text-mask lines: the mask is the line box, the inner span moves. */
+.line-mask {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 0.12em;
+  padding-bottom: 0.04em;
+  margin-bottom: -0.04em;
+}
+.line-mask > span {
+  display: block;
+  will-change: transform;
+}
