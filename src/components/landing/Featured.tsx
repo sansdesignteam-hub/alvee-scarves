@@ -22,7 +22,7 @@ type Filters = { category: string | null; color: string | null; material: string
 function Card({ p, clone, hide }: { p: Product; clone?: boolean; hide?: boolean }) {
   return (
     <li
-      className={`fcard${p.tall ? " fcard--tall" : ""}`}
+      className={`fcard${p.tall ? " fcard--tall fcard--flip" : ""}`}
       data-fcard={p.id}
       data-clone={clone || undefined}
       hidden={hide}
@@ -35,11 +35,7 @@ function Card({ p, clone, hide }: { p: Product; clone?: boolean; hide?: boolean 
         </span>
         <div className="fcard__photo">
           <div className="fcard__img">
-            {p.crop ? (
-              <Pic src={p.img} crop={p.crop} sizes="(max-width: 767px) 70vw, 240px" alt={clone ? "" : p.name} />
-            ) : (
-              <Pic src={p.img} sizes="(max-width: 767px) 70vw, 240px" alt={clone ? "" : p.name} />
-            )}
+            <Pic src={p.img} position={p.pos} sizes="(max-width: 767px) 70vw, 240px" alt={clone ? "" : p.name} />
           </div>
           <AddButton className="fcard__add" product={{ id: p.id, name: p.name, price: p.price }} />
         </div>

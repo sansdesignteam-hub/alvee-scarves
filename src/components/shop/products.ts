@@ -6,7 +6,8 @@ export type Featured = {
   price: number;
   rating: string;
   img: string;
-  crop?: Crop;
+  /** object-position matching the Figma crop, so the photo can grow on hover without distortion */
+  pos?: string;
   tall?: boolean;
   category: string;
   color: string;
@@ -15,10 +16,10 @@ export type Featured = {
 
 /** Section 03 — the four Figma products plus filter metadata. */
 export const FEATURED: Featured[] = [
-  { id: "mahogany-khimar", name: "Mahogany Khimar", price: 229000, rating: "4.7/5", img: "/img/fp-mahogany.webp", crop: { w: 100, h: 137.02, l: 0, t: -3.61 }, category: "Khimar", color: "Brown", material: "Ceruty" },
+  { id: "mahogany-khimar", name: "Mahogany Khimar", price: 229000, rating: "4.7/5", img: "/img/fp-mahogany.webp", pos: "50% 9.75%", category: "Khimar", color: "Brown", material: "Ceruty" },
   { id: "yellowfacy-set", name: "Yellowfacy Set", price: 229000, rating: "4.7/5", img: "/img/fp-yellowfacy.webp", tall: true, category: "Instant", color: "Yellow", material: "Voal" },
-  { id: "instant-vanilla", name: "Alvee Instant Vanilla", price: 129000, rating: "4.9/5", img: "/img/fp-vanilla.webp", crop: { w: 100, h: 137.02, l: 0, t: -6.3 }, category: "Instant", color: "Cream", material: "Cotton" },
-  { id: "instant-grey", name: "Alvee Instant Grey", price: 129000, rating: "4.9/5", img: "/img/fp-grey.webp", crop: { w: 100, h: 137.02, l: 0, t: -1.3 }, category: "Instant", color: "Grey", material: "Cotton" },
+  { id: "instant-vanilla", name: "Alvee Instant Vanilla", price: 129000, rating: "4.9/5", img: "/img/fp-vanilla.webp", pos: "50% 17%", category: "Instant", color: "Cream", material: "Cotton" },
+  { id: "instant-grey", name: "Alvee Instant Grey", price: 129000, rating: "4.9/5", img: "/img/fp-grey.webp", pos: "50% 3.5%", category: "Instant", color: "Grey", material: "Cotton" },
 ];
 
 export const FEATURED_FILTERS = [

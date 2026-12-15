@@ -416,13 +416,28 @@
 .fcard {
   flex: 0 0 var(--cw);
   width: var(--cw);
+  /* Figma geometry as fractions of the 288px card width, so height can animate */
+  --stage-h: calc(var(--cw) * 296.054 / 288);
+  --photo-h: calc(var(--cw) * 259.517 / 288);
+  --bg-w: 85.35%;
+  --bg-h: 87.66%;
+  --bg-rot: -9.79deg;
+  --bg-skew: 0deg;
+  --ease-grow: cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* "tall" = the highlighted state from Figma (Yellowfacy at rest, any card on hover) */
+.fcard--tall {
+  --stage-h: calc(var(--cw) * 389.054 / 288);
+  --photo-h: calc(var(--cw) * 341.039 / 288);
+  --bg-w: 86.24%;
+  --bg-h: 87.12%;
+  --bg-rot: -12.78deg;
+  --bg-skew: -5.3deg;
 }
 .fcard__stage {
   position: relative;
-  aspect-ratio: 288 / 296.054;
-}
-.fcard--tall .fcard__stage {
-  aspect-ratio: 288 / 389.054;
+  height: var(--stage-h);
+  transition: height 0.6s var(--ease-grow);
 }
 .fcard__bg {
   position: absolute;
@@ -435,34 +450,32 @@
   pointer-events: none;
 }
 .fcard__bg > span {
-  width: 85.35%;
-  height: 87.66%;
+  width: var(--bg-w);
+  height: var(--bg-h);
   border-radius: 24px;
   background: rgba(239, 217, 212, 0.36);
-  rotate: -9.79deg;
-  transition: rotate 0.6s var(--ease-hover);
-}
-.fcard--tall .fcard__bg > span {
-  width: 86.24%;
-  height: 87.12%;
-  rotate: -12.78deg;
-  transform: skewX(-5.3deg);
+  rotate: var(--bg-rot);
+  transform: skewX(var(--bg-skew));
+  transition:
+    rotate 0.6s var(--ease-grow),
+    transform 0.6s var(--ease-grow),
+    width 0.6s var(--ease-grow),
+    height 0.6s var(--ease-grow);
 }
 .fcard__photo {
   position: absolute;
   left: 17.69%;
   bottom: 0;
   width: 82.31%;
-  aspect-ratio: 237.055 / 259.517;
+  height: var(--photo-h);
   border-radius: 24px;
   border: 2px solid #fff;
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
   transition:
-    translate 0.5s var(--ease-hover),
-    box-shadow 0.5s var(--ease-hover);
+    height 0.6s var(--ease-grow),
+    box-shadow 0.6s var(--ease-grow);
 }
 .fcard--tall .fcard__photo {
-  aspect-ratio: 237.055 / 341.039;
-  border-width: 1px;
   box-shadow:
     0 23px 23px rgba(0, 0, 0, 0.09),
     0 6px 12px rgba(0, 0, 0, 0.1);
@@ -474,7 +487,7 @@
   border-radius: 22px;
   background: #efd9d4;
 }
-.fcard--tall .fcard__img {
+.fcard--flip .fcard__img {
   transform: scaleX(-1);
 }
 .fcard__img > * {
@@ -514,18 +527,33 @@
   text-overflow: ellipsis;
 }
 @media (hover: hover) and (pointer: fine) {
+  /* hovering a card hands the tall state to it; the rest settle to normal */
+  .fcarousel__track:has(.fcard:hover) .fcard--tall:not(:hover) {
+    --stage-h: calc(var(--cw) * 296.054 / 288);
+    --photo-h: calc(var(--cw) * 259.517 / 288);
+    --bg-w: 85.35%;
+    --bg-h: 87.66%;
+    --bg-rot: -9.79deg;
+    --bg-skew: 0deg;
+  }
+  .fcarousel__track:has(.fcard:hover) .fcard--tall:not(:hover) .fcard__photo {
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+  .fcarousel__track:not([data-dragging]) .fcard:hover {
+    --stage-h: calc(var(--cw) * 389.054 / 288);
+    --photo-h: calc(var(--cw) * 341.039 / 288);
+    --bg-w: 86.24%;
+    --bg-h: 87.12%;
+    --bg-rot: -12.78deg;
+    --bg-skew: -5.3deg;
+  }
+  .fcarousel__track:not([data-dragging]) .fcard:hover .fcard__photo {
+    box-shadow:
+      0 30px 40px -12px rgba(0, 0, 0, 0.18),
+      0 6px 12px rgba(0, 0, 0, 0.1);
+  }
   .fcard:hover .fcard__img > * {
     scale: 1.05;
-  }
-  .fcard:hover .fcard__bg > span {
-    rotate: -14deg;
-  }
-  .fcard--tall:hover .fcard__bg > span {
-    rotate: -17deg;
-  }
-  .fcard:hover .fcard__photo {
-    translate: 0 -6px;
-    box-shadow: 0 26px 40px -18px rgba(5, 5, 5, 0.28);
   }
 }
 
@@ -1474,6 +1502,7 @@ a.ulink--on:hover {
 
 /* ─────────────── Reduced motion ─────────────── */
 @media (prefers-reduced-motion: reduce) {
+  .fcard__stage,
   .fcard__bg > span,
   .fcard__photo,
   .fcard__img > *,
