@@ -534,7 +534,7 @@
     --grow-delay: 0.35s;
   }
   .fcarousel__track:has(.fcard:hover) .fcard--tall:not(:hover) {
-    --grow-delay: 0s;
+    --grow-delay: 0.16s;
     --stage-h: calc(var(--cw) * 296.054 / 288);
     --photo-h: calc(var(--cw) * 259.517 / 288);
     --bg-w: 85.35%;
@@ -545,7 +545,10 @@
   .fcarousel__track:has(.fcard:hover) .fcard--tall:not(:hover) .fcard__photo {
     box-shadow: 0 0 0 rgba(0, 0, 0, 0);
   }
+  /* hover intent: a card only grows once the pointer rests on it, so sweeping across
+     the row does not ripple every card up and down */
   .fcarousel__track:not([data-dragging]) .fcard:hover {
+    --grow-delay: 0.16s;
     --stage-h: calc(var(--cw) * 389.054 / 288);
     --photo-h: calc(var(--cw) * 341.039 / 288);
     --bg-w: 86.24%;
@@ -564,7 +567,7 @@
   /* while the photo grows, the + slides under a resting cursor; keep it inert until the
      grow has settled so it only reacts when the pointer is actually moved onto it */
   .fcarousel__track:not([data-dragging]) .fcard:not(.fcard--tall):hover .fcard__add {
-    animation: fcard-add-settle 0.8s steps(1, end);
+    animation: fcard-add-settle 0.95s steps(1, end);
   }
 }
 @keyframes fcard-add-settle {
