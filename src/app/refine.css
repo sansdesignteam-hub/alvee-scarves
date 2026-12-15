@@ -93,21 +93,10 @@
 /* ── Carousel arrows: fill + directional nudge ── */
 .arrows__btn {
   position: relative;
-  overflow: hidden;
-  isolation: isolate;
   transition:
     scale 0.3s var(--ease-hover),
+    background-color 0.35s var(--ease-hover),
     box-shadow 0.35s var(--ease-hover);
-}
-.arrows__btn::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: #121110;
-  transform: scale(0);
-  transition: transform 0.4s var(--ease-hover);
-  z-index: -1;
 }
 .arrows__btn img {
   transition:
@@ -118,9 +107,11 @@
 .arrows__btn:focus-visible {
   scale: 1;
 }
-.arrows__btn:hover::before,
-.arrows__btn:focus-visible::before {
-  transform: scale(1);
+.arrows__btn:hover,
+.arrows__btn:focus-visible {
+  /* fill the button itself (no pseudo layer), so the dark disc always sits exactly
+     inside the button and its focus ring */
+  background-color: #121110;
 }
 .arrows__btn:hover img,
 .arrows__btn:focus-visible img {
@@ -128,18 +119,18 @@
 }
 .arrows__btn:first-child:hover img,
 .arrows__btn:first-child:focus-visible img {
-  translate: -3.5px 0;
+  translate: -2px 0;
 }
 .arrows__btn:last-child:hover img,
 .arrows__btn:last-child:focus-visible img {
-  translate: 3.5px 0;
+  translate: 2px 0;
 }
 .arrows__btn:active {
   scale: 0.9;
   transition-duration: 0.12s;
 }
-.arrows.is-disabled .arrows__btn::before {
-  transform: scale(0);
+.arrows.is-disabled .arrows__btn {
+  background-color: #fff;
 }
 
 /* ── Category pills: one active background glides between selections ── */
@@ -321,7 +312,6 @@
 @media (prefers-reduced-motion: reduce) {
   .cta__fill,
   .cta__roll .cta__label,
-  .arrows__btn::before,
   .bento__spot,
   .bento::after {
     transition: none !important;
@@ -522,4 +512,16 @@ html.bg-flow .why::before {
   background-position: 50% 20%;
   box-shadow: 0 12px 28px -10px rgba(5, 5, 5, 0.35);
   will-change: transform, opacity;
+}
+
+/* Lux deck swipe */
+.lux {
+  touch-action: pan-y;
+  user-select: none;
+}
+.lux[data-dragging] .lux__hit {
+  cursor: grabbing;
+}
+.lux__item {
+  will-change: transform;
 }

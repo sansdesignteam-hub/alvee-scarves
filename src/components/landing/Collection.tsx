@@ -138,7 +138,11 @@ export function Collection() {
     });
   }, [cat, row2]);
 
-  /* Lux stack: move every variant one slot; the front card tucks behind. */
+  /* Lux stack: a card deck. Next = the front card is flicked off to the left, then tucks in
+     at the back while the others slide forward one slot. Prev = the back card slips out to
+     the right and lands on top. Everything moves with transforms (x / rotation / scale);
+     the resting slots stay the Figma layout and are written back once the move ends. */
+  const luxSettle = useRef(false);
   const moveLux = useCallback(
     (dir: number) => {
       if (luxBusy.current) return;
@@ -150,11 +154,12 @@ export function Collection() {
         return;
       }
       luxBusy.current = true;
+      const W = box.offsetWidth;
+      const slotX = (from: number, to: number) => ((SLOT_LEFT[to] - SLOT_LEFT[from]) / 100) * W;
       const tl = gsap.timeline({
-        defaults: { ease: "power2.inOut", duration: 0.8 },
         onComplete: () => {
+          luxSettle.current = true;
           setLuxOrder(next);
-          luxBusy.current = false;
         },
       });
       next.forEach((vi, slot) => {
@@ -162,24 +167,117 @@ export function Collection() {
         const img = el.querySelector("[data-lux-img]");
         const shade = el.querySelector("[data-lux-shade]");
         const was = luxOrder.indexOf(vi);
-        const wraps = (dir > 0 && was === 0) || (dir < 0 && was === 3);
-        if (wraps) {
-          // the card that changes ends of the stack slips out, then re-enters
-          tl.to(el, { xPercent: dir > 0 ? -18 : 18, autoAlpha: 0, duration: 0.4, ease: "power2.in" }, 0)
-            .set(el, { left: `${SLOT_LEFT[slot]}%`, zIndex: 4 - slot, xPercent: dir > 0 ? 10 : -10 }, 0.4)
-            .set(img, { "--sx": slot === 0 ? 1 : -1 }, 0.4)
-            .set(shade, { opacity: slot === 0 ? 0 : 1 }, 0.4)
-            .to(el, { xPercent: 0, autoAlpha: 1, duration: 0.45, ease: "power3.out" }, 0.4);
+        const flipX = { "--sx": slot === 0 ? 1 : -1 };
+        if (dir > 0 && was === 0) {
+          // front card: flicked out to the left, then tucked in behind the deck
+          tl.to(el, { x: -0.24 * W, y: -8, rotation: -8, scale: 0.97, duration: 0.42, ease: "power2.in" }, 0)
+            .set(el, { zIndex: 0 }, 0.42)
+            .to(shade, { opacity: 1, duration: 0.5, ease: "power1.out" }, 0.3)
+            .to(img, { ...flipX, duration: 0.5, ease: "power2.inOut" }, 0.35)
+            .to(el, { x: slotX(was, slot), y: 0, rotation: 0, scale: 1, duration: 0.62, ease: "power3.out" }, 0.42);
+        } else if (dir < 0 && was === 3) {
+          // back card: slips out to the right, then lands on top of the deck
+          tl.to(el, { x: slotX(was, 3) + 0.24 * W, y: -8, rotation: 7, scale: 0.97, duration: 0.42, ease: "power2.in" }, 0)
+            .set(el, { zIndex: 5 }, 0.42)
+            .to(shade, { opacity: 0, duration: 0.45, ease: "power1.out" }, 0.4)
+            .to(img, { ...flipX, duration: 0.5, ease: "power2.inOut" }, 0.35)
+            .to(el, { x: slotX(was, slot), y: 0, rotation: 0, scale: 1, duration: 0.62, ease: "power3.out" }, 0.42);
         } else {
-          tl.set(el, { zIndex: 4 - slot }, slot === 0 ? 0 : 0.4)
-            .to(el, { left: `${SLOT_LEFT[slot]}%` }, 0)
-            .to(shade, { opacity: slot === 0 ? 0 : 1 }, 0)
-            .to(img, { "--sx": slot === 0 ? 1 : -1, duration: 0.6 }, 0.1);
+          // everyone else slides one slot, the new front lifts a touch as it arrives
+          const t0 = dir > 0 ? 0.12 : 0.3;
+          tl.set(el, { zIndex: 4 - slot }, dir > 0 ? 0.42 : 0)
+            .to(el, { x: slotX(was, slot), duration: 0.75, ease: "power3.inOut" }, t0)
+            .to(shade, { opacity: slot === 0 ? 0 : 1, duration: 0.6, ease: "power1.inOut" }, t0)
+            .to(img, { ...flipX, duration: 0.6, ease: "power2.inOut" }, t0 + 0.05);
+          if (slot === 0) tl.fromTo(el, { scale: 1 }, { scale: 1.015, duration: 0.35, ease: "power2.out", yoyo: true, repeat: 1 }, t0 + 0.2);
         }
       });
     },
     [luxOrder],
   );
+
+  // once React has written the new resting slots, drop the temporary transforms
+  useLayoutEffect(() => {
+    if (!luxSettle.current) return;
+    luxSettle.current = false;
+    const items = root.current?.querySelectorAll("[data-lux-item]");
+    if (items) gsap.set(items, { clearProps: "x,y,rotation,scale" });
+    luxBusy.current = false;
+  }, [luxOrder]);
+
+  /* Swipe the deck: the front card follows the finger with a little rotation; past a
+     threshold (or a quick flick) it continues into the move, otherwise it springs back. */
+  const moveLuxRef = useRef(moveLux);
+  useEffect(() => {
+    moveLuxRef.current = moveLux;
+  });
+  useEffect(() => {
+    const box = root.current?.querySelector<HTMLElement>("[data-lux]");
+    if (!box) return;
+    let x0 = 0;
+    let y0 = 0;
+    let dx = 0;
+    let t0 = 0;
+    let active = false;
+    let dragging = false;
+    let front: HTMLElement | null = null;
+    const down = (e: PointerEvent) => {
+      if (luxBusy.current || (e.pointerType === "mouse" && e.button !== 0)) return;
+      active = true;
+      dragging = false;
+      x0 = e.clientX;
+      y0 = e.clientY;
+      dx = 0;
+      t0 = performance.now();
+      front = box.querySelector<HTMLElement>('[data-lux-item][aria-hidden="false"]');
+    };
+    const move = (e: PointerEvent) => {
+      if (!active || !front) return;
+      dx = e.clientX - x0;
+      if (!dragging) {
+        if (Math.abs(dx) < 6) return;
+        if (Math.abs(e.clientY - y0) > Math.abs(dx)) {
+          active = false;
+          return;
+        }
+        dragging = true;
+        box.setPointerCapture(e.pointerId);
+        box.dataset.dragging = "";
+      }
+      const r = dx > 0 ? dx * 0.35 : dx; // resist dragging the front card to the right
+      gsap.set(front, { x: r, rotation: r * 0.03, y: -Math.min(6, Math.abs(r) * 0.04) });
+    };
+    const up = () => {
+      if (!active) return;
+      active = false;
+      if (!dragging || !front) return;
+      delete box.dataset.dragging;
+      const v = dx / Math.max(1, performance.now() - t0);
+      const far = Math.abs(dx) > box.offsetWidth * 0.18 || Math.abs(v) > 0.5;
+      if (far && dx < 0) moveLuxRef.current(1);
+      else if (far && dx > 0) {
+        gsap.to(front, { x: 0, y: 0, rotation: 0, duration: 0.35, ease: "power3.out" });
+        moveLuxRef.current(-1);
+      } else gsap.to(front, { x: 0, y: 0, rotation: 0, duration: 0.6, ease: "elastic.out(1, 0.6)" });
+      // the hit button sits on top: swallow the click that follows a drag
+      const swallow = (ev: Event) => {
+        ev.stopPropagation();
+        ev.preventDefault();
+      };
+      box.addEventListener("click", swallow, { capture: true, once: true });
+      window.setTimeout(() => box.removeEventListener("click", swallow, { capture: true }), 50);
+    };
+    box.addEventListener("pointerdown", down);
+    box.addEventListener("pointermove", move);
+    box.addEventListener("pointerup", up);
+    box.addEventListener("pointercancel", up);
+    return () => {
+      box.removeEventListener("pointerdown", down);
+      box.removeEventListener("pointermove", move);
+      box.removeEventListener("pointerup", up);
+      box.removeEventListener("pointercancel", up);
+    };
+  }, []);
 
   /* ───────── Scroll motion ───────── */
   useGSAP(

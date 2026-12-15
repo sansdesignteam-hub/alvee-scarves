@@ -478,7 +478,7 @@ export function Why() {
               </Piece>
               <Piece name="back-r" x={34.37} y={0} w={245.138} h={261.419}>
                 <Photo w={209.76} h={229.636} rotate={9.61}>
-                  <Pic src="/img/b2-back-right.webp" crop={{ w: 100, h: 137.02, l: 2.62, t: -4.36 }} sizes="240px" />
+                  <Pic src="/img/b2-back-right.webp" crop={{ w: 103, h: 141.13, l: 0, t: -5.9 }} sizes="240px" />
                 </Photo>
               </Piece>
               <Piece name="front" x={19.02} y={69.58} w={209.76} h={229.636} z={2}>
@@ -502,7 +502,7 @@ export function Why() {
               </Piece>
               <Piece name="front" x={43.68} y={13.12} w={198.577} h={217.393} z={2}>
                 <Photo w={198.577} h={217.393} flip bordered>
-                  <Pic src="/img/b4-front.webp" crop={{ w: 100, h: 137.02, l: 1.96, t: -3.81 }} sizes="240px" alt="Model in a printed satin scarf in the desert" />
+                  <Pic src="/img/b4-front.webp" crop={{ w: 104, h: 142.5, l: -0.04, t: -6.4 }} sizes="240px" alt="Model in a printed satin scarf in the desert" />
                 </Photo>
               </Piece>
             </div>
@@ -555,7 +555,7 @@ export function Why() {
               </Piece>
               <Piece name="front" x={43.68} y={13.12} w={198.577} h={217.393} z={2}>
                 <Photo w={198.577} h={217.393} flip bordered bg="#efd9d4">
-                  <Pic src="/img/b6-front.webp" crop={{ w: 100, h: 137.02, l: 1.96, t: -3.81 }} sizes="240px" alt="Model in a patterned brown hijab" />
+                  <Pic src="/img/b6-front.webp" crop={{ w: 104, h: 142.5, l: -0.04, t: -6.4 }} sizes="240px" alt="Model in a patterned brown hijab" />
                 </Photo>
               </Piece>
             </div>
