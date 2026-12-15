@@ -219,7 +219,7 @@ export function Collection() {
     ref: luxCellRef,
     hold: luxHold,
     bump: luxBump,
-  } = useAutoplay<HTMLDivElement>(() => moveLuxRef.current(1), 4200, 1600);
+  } = useAutoplay<HTMLDivElement>(() => moveLuxRef.current(1), 2800, 600);
   const luxStep = (dir: number) => {
     moveLux(dir);
     luxBump();

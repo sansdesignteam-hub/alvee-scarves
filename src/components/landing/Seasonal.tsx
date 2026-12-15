@@ -87,9 +87,9 @@ export function Seasonal() {
   const model = useWipe(MODELS.length, "[data-sea-model]", "vertical");
   const { go: mainGo } = main;
   const { go: modelGo } = model;
-  const { ref: mainRef, hold: mainHold, bump: mainBump, userPaused: mainPaused, setUserPaused: setMainPaused } = useAutoplay<HTMLDivElement>(() => mainGo(1), 5600);
+  const { ref: mainRef, hold: mainHold, bump: mainBump, userPaused: mainPaused, setUserPaused: setMainPaused } = useAutoplay<HTMLDivElement>(() => mainGo(1), 3800);
   // the secondary carousel runs on a different phase
-  const { ref: modelRef, hold: modelHold, bump: modelBump, userPaused: modelPaused, setUserPaused: setModelPaused } = useAutoplay<HTMLDivElement>(() => modelGo(1), 5600, 2800);
+  const { ref: modelRef, hold: modelHold, bump: modelBump, userPaused: modelPaused, setUserPaused: setModelPaused } = useAutoplay<HTMLDivElement>(() => modelGo(1), 3800, 1900);
 
   useEffect(() => {
     const a = mainRef.current;
