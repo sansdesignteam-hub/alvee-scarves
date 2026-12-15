@@ -437,7 +437,7 @@
 .fcard__stage {
   position: relative;
   height: var(--stage-h);
-  transition: height 0.6s var(--ease-grow);
+  transition: height 0.8s var(--ease-grow) var(--grow-delay, 0s);
 }
 .fcard__bg {
   position: absolute;
@@ -457,10 +457,10 @@
   rotate: var(--bg-rot);
   transform: skewX(var(--bg-skew));
   transition:
-    rotate 0.6s var(--ease-grow),
-    transform 0.6s var(--ease-grow),
-    width 0.6s var(--ease-grow),
-    height 0.6s var(--ease-grow);
+    rotate 0.8s var(--ease-grow) var(--grow-delay, 0s),
+    transform 0.8s var(--ease-grow) var(--grow-delay, 0s),
+    width 0.8s var(--ease-grow) var(--grow-delay, 0s),
+    height 0.8s var(--ease-grow) var(--grow-delay, 0s);
 }
 .fcard__photo {
   position: absolute;
@@ -472,8 +472,8 @@
   border: 2px solid #fff;
   box-shadow: 0 0 0 rgba(0, 0, 0, 0);
   transition:
-    height 0.6s var(--ease-grow),
-    box-shadow 0.6s var(--ease-grow);
+    height 0.8s var(--ease-grow) var(--grow-delay, 0s),
+    box-shadow 0.8s var(--ease-grow) var(--grow-delay, 0s);
 }
 .fcard--tall .fcard__photo {
   box-shadow:
@@ -528,7 +528,13 @@
 }
 @media (hover: hover) and (pointer: fine) {
   /* hovering a card hands the tall state to it; the rest settle to normal */
+  /* the resting tall card waits a beat before growing back, so sliding the cursor
+     across the gap between two cards never makes it bounce up and down */
+  .fcard--tall {
+    --grow-delay: 0.35s;
+  }
   .fcarousel__track:has(.fcard:hover) .fcard--tall:not(:hover) {
+    --grow-delay: 0s;
     --stage-h: calc(var(--cw) * 296.054 / 288);
     --photo-h: calc(var(--cw) * 259.517 / 288);
     --bg-w: 85.35%;
@@ -554,6 +560,19 @@
   }
   .fcard:hover .fcard__img > * {
     scale: 1.05;
+  }
+  /* while the photo grows, the + slides under a resting cursor; keep it inert until the
+     grow has settled so it only reacts when the pointer is actually moved onto it */
+  .fcarousel__track:not([data-dragging]) .fcard:not(.fcard--tall):hover .fcard__add {
+    animation: fcard-add-settle 0.8s steps(1, end);
+  }
+}
+@keyframes fcard-add-settle {
+  from {
+    pointer-events: none;
+  }
+  to {
+    pointer-events: auto;
   }
 }
 

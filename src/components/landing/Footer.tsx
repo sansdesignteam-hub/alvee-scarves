@@ -8,6 +8,20 @@ import { CtaLink } from "../ui/Cta";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
+const STUDIO_LINKS = [
+  { label: "Dribbble", href: "https://dribbble.com/sansbrothers" },
+  { label: "Behance", href: "https://www.behance.net/sansbrothers" },
+  { label: "Instagram", href: "https://www.instagram.com/hellosansbrothers/" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/hello-sans-brothers/" },
+  { label: "Contra", href: "https://contra.com/sansbrothers" },
+];
+
+const Arrow = () => (
+  <svg className="studio__arrow" viewBox="0 0 16 16" aria-hidden>
+    <path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" />
+  </svg>
+);
+
 type Item = { label: string; href: string; external?: boolean; category?: string };
 const COLS: { head: string; title: string; items: Item[] }[] = [
   {
@@ -78,6 +92,8 @@ export function Footer() {
             .from("[data-foot-rule]", { scaleX: 0, transformOrigin: "0% 50%", duration: 0.9, stagger: 0.1, ease: "power2.inOut" }, 0.45)
             .from("[data-foot-col]", { y: 24 * f, autoAlpha: 0, duration: 0.8, stagger: 0.1 }, 0.5)
             .from("[data-foot-col='3'] li, [data-foot-col='4'] li", { x: -10 * f, autoAlpha: 0, duration: 0.5, stagger: 0.05 }, 0.85)
+            .from("[data-foot-studio] .studio__block", { y: 18 * f, autoAlpha: 0, duration: 0.7, stagger: 0.1 }, 0.95)
+            .from("[data-foot-studio] .studio__links li", { y: 8 * f, autoAlpha: 0, duration: 0.45, stagger: 0.04 }, 1.05)
             .from("[data-foot-bottom] > *", { y: 12 * f, autoAlpha: 0, duration: 0.6, stagger: 0.08 }, 1.05);
 
         },
@@ -157,20 +173,37 @@ export function Footer() {
             </div>
           ))}
         </div>
+        <div className="studio" data-foot-studio>
+          <span className="foot__rule studio__rule" data-foot-rule aria-hidden />
+          <div className="studio__block">
+            <h3 className="studio__title">Follow Sans Brothers</h3>
+            <ul className="studio__links">
+              {STUDIO_LINKS.map((l) => (
+                <li key={l.label}>
+                  <a href={l.href} target="_blank" rel="noopener noreferrer" className="studio__link" aria-label={`${l.label} (opens in a new tab)`}>
+                    <span className="ulink">{l.label}</span>
+                    <Arrow />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="studio__block">
+            <h3 className="studio__title">Business enquiry</h3>
+            <a href="mailto:hello@sansbrothers.com" className="studio__mail">
+              <span className="ulink">hello@sansbrothers.com</span>
+            </a>
+            <p className="studio__note">
+              A concept project by{" "}
+              <a href="https://www.sansbrothers.com/" target="_blank" rel="noopener noreferrer" className="ulink studio__brand">
+                Sans Brothers
+              </a>
+              . Alvee Scarves is not for sale and all shop data is simulated.
+            </p>
+          </div>
+        </div>
         <div className="foot__bottom" data-foot-bottom>
-          <p className="foot__copy">
-            <span className="ulink ulink--on">Copyright 2025 alvee_official all rights reserved</span>
-          </p>
-          <p className="foot__credit">
-            Designed &amp; built by{" "}
-            <a href="https://www.sansbrothers.com/" target="_blank" rel="noopener noreferrer" className="ulink">
-              Sans Brothers
-            </a>
-            {" · "}
-            <a href="mailto:hello@sansbrothers.com" className="ulink">
-              hello@sansbrothers.com
-            </a>
-          </p>
+          <p className="foot__copy">©Alvee Scarves x Sans Brothers</p>
           <a href="#top" className="ulink ulink--on foot__privacy">
             Privacy &amp; Policy
           </a>

@@ -327,3 +327,118 @@
     transition: none !important;
   }
 }
+
+/* ── Footer: Sans Brothers studio block ── */
+.studio {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  padding-top: 48px;
+}
+.studio__rule {
+  position: absolute;
+  top: 0;
+  bottom: auto;
+  left: 0;
+  right: 0;
+  width: auto;
+}
+.studio__block {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+.studio__title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 1.5;
+  letter-spacing: -0.96px;
+  color: #000;
+}
+.studio__links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  gap: 8px 40px;
+}
+.studio__link,
+.studio__mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.5;
+  letter-spacing: -0.6px;
+  color: var(--body);
+  text-decoration: none;
+  transition: color 0.3s var(--ease-hover);
+}
+.studio__link:hover,
+.studio__mail:hover {
+  color: var(--ink);
+}
+.studio__link:hover .ulink,
+.studio__mail:hover .ulink,
+.studio__link:focus-visible .ulink,
+.studio__mail:focus-visible .ulink {
+  background-size: 100% 1px;
+}
+.studio__arrow {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition:
+    translate 0.4s var(--ease-hover),
+    color 0.3s var(--ease-hover);
+}
+.studio__link:hover .studio__arrow,
+.studio__link:focus-visible .studio__arrow {
+  translate: 3px -3px;
+  color: var(--orange);
+}
+.studio__note {
+  margin: 0;
+  max-width: 440px;
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: -0.32px;
+  color: #8c8c8c;
+}
+.studio__brand {
+  color: var(--ink);
+}
+@media (max-width: 1023px) {
+  .studio {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding-top: 40px;
+  }
+}
+@media (max-width: 767px) {
+  .studio__links {
+    grid-template-columns: repeat(2, max-content);
+    gap: 8px 32px;
+  }
+  .studio__link,
+  .studio__mail {
+    font-size: 18px;
+  }
+  .studio__title {
+    font-size: 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio__arrow {
+    transition: none;
+  }
+}

@@ -25,10 +25,16 @@ export function usePillIndicator<T extends HTMLElement>(dep: unknown) {
         gsap.to(ind, { autoAlpha: 0, scale: 0.92, duration: d * 0.6, ease: "power2.inOut" });
         return;
       }
-      const b = box.getBoundingClientRect();
-      const r = on.getBoundingClientRect();
+      // Layout offsets (not bounding rects) so pills that are mid-entrance (translated)
+      // or wrapped onto a second, centred row still give their final resting position.
+      let x = 0;
+      let y = 0;
+      for (let el: HTMLElement | null = on; el && el !== box; el = el.offsetParent as HTMLElement | null) {
+        x += el.offsetLeft;
+        y += el.offsetTop;
+      }
       const wasHidden = gsap.getProperty(ind, "autoAlpha") === 0 || !ind.style.width;
-      const geo = { x: r.left - b.left + box.scrollLeft, y: r.top - b.top, width: r.width, height: r.height };
+      const geo = { x, y, width: on.offsetWidth, height: on.offsetHeight };
       if (wasHidden) gsap.set(ind, { ...geo, scale: 0.92 });
       gsap.to(ind, { ...geo, autoAlpha: 1, scale: 1, duration: d, ease: "power3.out", overwrite: true });
     };
