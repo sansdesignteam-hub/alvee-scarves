@@ -1,0 +1,329 @@
+/* ───────────── Refinement: button system + Why We Are Different motion ───────────── */
+
+/* ── Primary CTA: liquid fill + text roll (size, type, padding, radius unchanged) ── */
+.magnet {
+  display: inline-block;
+}
+.cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    scale 0.25s var(--ease-hover),
+    box-shadow 0.45s var(--ease-hover),
+    border-color 0.45s var(--ease-hover),
+    background-color 0.12s linear 0s;
+}
+.cta:hover,
+.cta:focus-visible {
+  /* base turns dark under the finished fill so no orange fringe shows at the rounded edge */
+  background-color: #121110;
+  transition:
+    scale 0.25s var(--ease-hover),
+    box-shadow 0.45s var(--ease-hover),
+    border-color 0.45s var(--ease-hover),
+    background-color 0.1s linear 0.34s;
+}
+.cta:hover {
+  scale: 1;
+  box-shadow: 0 14px 28px -14px rgba(5, 5, 5, 0.45);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+.cta:active {
+  scale: 0.96;
+  transition-duration: 0.15s;
+}
+.cta__fill {
+  position: absolute;
+  left: -25%;
+  width: 150%;
+  height: 240%;
+  top: 100%;
+  border-radius: 46% 54% 0 0 / 30% 34% 0 0;
+  background: #121110;
+  z-index: -1;
+  transition:
+    top 0.42s cubic-bezier(0.65, 0, 0.35, 1),
+    border-radius 0.42s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.cta:hover .cta__fill,
+.cta:focus-visible .cta__fill {
+  top: -70%;
+  border-radius: 0;
+}
+.cta__roll {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  height: 1.2em;
+}
+.cta__roll .cta__label {
+  display: block;
+  transition: translate 0.42s var(--ease-hover);
+}
+.cta__label--dup {
+  position: absolute;
+  left: 0;
+  top: 100%;
+}
+.cta:hover .cta__label,
+.cta:focus-visible .cta__label {
+  translate: 0 -100%;
+}
+
+/* ── Circular add-to-cart ── */
+.add__btn:hover {
+  background: #121110;
+  scale: 1.1;
+  box-shadow: 0 10px 20px -10px rgba(5, 5, 5, 0.55);
+}
+.add__btn {
+  transition:
+    scale 0.3s var(--ease-hover),
+    background-color 0.35s var(--ease-hover),
+    box-shadow 0.35s var(--ease-hover);
+}
+.add__btn:active {
+  scale: 0.94;
+}
+.add[data-state="error"] .add__btn:hover {
+  background: #8f2400;
+}
+
+/* ── Carousel arrows: fill + directional nudge ── */
+.arrows__btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    scale 0.3s var(--ease-hover),
+    box-shadow 0.35s var(--ease-hover);
+}
+.arrows__btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #121110;
+  transform: scale(0);
+  transition: transform 0.4s var(--ease-hover);
+  z-index: -1;
+}
+.arrows__btn img {
+  transition:
+    translate 0.4s var(--ease-hover),
+    filter 0.3s var(--ease-hover);
+}
+.arrows__btn:hover,
+.arrows__btn:focus-visible {
+  scale: 1;
+}
+.arrows__btn:hover::before,
+.arrows__btn:focus-visible::before {
+  transform: scale(1);
+}
+.arrows__btn:hover img,
+.arrows__btn:focus-visible img {
+  filter: invert(1);
+}
+.arrows__btn:first-child:hover img,
+.arrows__btn:first-child:focus-visible img {
+  translate: -3.5px 0;
+}
+.arrows__btn:last-child:hover img,
+.arrows__btn:last-child:focus-visible img {
+  translate: 3.5px 0;
+}
+.arrows__btn:active {
+  scale: 0.9;
+  transition-duration: 0.12s;
+}
+.arrows.is-disabled .arrows__btn::before {
+  transform: scale(0);
+}
+
+/* ── Category pills: one active background glides between selections ── */
+.pill-group {
+  position: relative;
+}
+.pill-ind {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  border-radius: 100px;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  z-index: 0;
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  box-shadow: 0 6px 16px -10px rgba(5, 5, 5, 0.35);
+}
+.pill-group--ink .pill-ind {
+  background: var(--ink);
+  border-color: var(--ink);
+  box-shadow: none;
+}
+.pill-group .pill {
+  position: relative;
+  z-index: 1;
+}
+.pill-group .pill[aria-pressed="true"] {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.pill-group--ink .pill[aria-pressed="true"] {
+  color: #fff;
+}
+.pill-group .pill--soft:not([aria-pressed="true"]):hover {
+  background: #f4e8e5;
+  border-color: #dedede;
+  color: #4a4a4a;
+}
+
+/* ── Why We Are Different: card wrappers ── */
+.bento-par,
+.bento-tilt {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+}
+.bento-par {
+  perspective: 1400px;
+}
+.bento-tilt {
+  transform-style: preserve-3d;
+}
+.bento {
+  will-change: transform;
+}
+/* ambient shadow lives on a pseudo so it can soften as the section is left */
+.bento--shadow-a,
+.bento--shadow-b {
+  box-shadow: none;
+}
+.bento::before,
+.bento::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+}
+.bento--shadow-a::before {
+  box-shadow:
+    25px 30px 43px rgba(0, 0, 0, 0.05),
+    101px 119px 78px rgba(0, 0, 0, 0.04),
+    226px 268px 105px rgba(0, 0, 0, 0.03),
+    402px 476px 124.5px rgba(0, 0, 0, 0.01);
+  opacity: var(--amb, 1);
+}
+.bento--shadow-b::before {
+  box-shadow:
+    21px 21px 32px rgba(0, 0, 0, 0.05),
+    82px 82px 58px rgba(0, 0, 0, 0.04),
+    185px 185px 78.5px rgba(0, 0, 0, 0.03),
+    328px 328px 93px rgba(0, 0, 0, 0.01);
+  opacity: var(--amb, 1);
+}
+.bento::after {
+  box-shadow: 0 28px 56px -28px rgba(5, 5, 5, 0.22);
+  opacity: 0;
+  transition: opacity 0.7s var(--ease-hover);
+}
+.bento__spot {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(158, 196, 226, 0.26), rgba(158, 196, 226, 0) 70%);
+  transition: opacity 0.7s var(--ease-hover);
+}
+[data-bento="02"] .bento__spot,
+[data-bento="05"] .bento__spot {
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(239, 196, 186, 0.3), rgba(239, 196, 186, 0) 70%);
+}
+.bento > :not(.bento__spot) {
+  position: relative;
+  z-index: 1;
+}
+.fab-slot {
+  perspective: 900px;
+}
+.bento .fab__shape {
+  transition: box-shadow 0.9s var(--ease-hover);
+}
+[data-bento="01"][data-exploded] .fab__shape {
+  box-shadow: 0 22px 26px -14px rgba(20, 30, 50, 0.28);
+}
+
+/* decorative icon: circle stays put, glyph reacts with the card */
+.bento__icon {
+  transition: none;
+}
+.bento__icon svg {
+  display: block;
+  overflow: visible;
+}
+.bento-icon__glyph {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transition:
+    rotate 0.6s var(--ease-hover),
+    scale 0.6s var(--ease-hover),
+    filter 0.6s var(--ease-hover);
+}
+.bento-icon__s1 {
+  stop-color: #9ec4e2;
+  transition: stop-color 0.6s var(--ease-hover);
+}
+.bento-icon__s2 {
+  stop-color: #fff;
+  transition: stop-color 0.6s var(--ease-hover);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .bento-wrap:hover .bento {
+    translate: 0 -3.5px;
+  }
+  .bento-wrap:hover .bento::after,
+  .bento-wrap:hover .bento__spot {
+    opacity: 1;
+  }
+  .bento-wrap:hover .bento-icon__glyph {
+    rotate: 12deg;
+    scale: 1.1;
+    filter: drop-shadow(0 0 5px rgba(110, 165, 220, 0.75));
+  }
+  .bento-wrap:hover .bento-icon__s1 {
+    stop-color: #7fb1dc;
+  }
+  .bento-wrap:hover .bento-icon__s2 {
+    stop-color: #dcebf8;
+  }
+}
+/* touch: the tap state mirrors the icon reaction without moving the circle */
+[data-bento][data-tapped] .bento__icon {
+  scale: 1 !important;
+  rotate: none !important;
+}
+[data-bento][data-tapped] .bento-icon__glyph {
+  rotate: 12deg;
+  scale: 1.1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta__fill,
+  .cta__roll .cta__label,
+  .arrows__btn::before,
+  .bento__spot,
+  .bento::after {
+    transition: none !important;
+  }
+}

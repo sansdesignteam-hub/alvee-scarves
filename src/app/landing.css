@@ -14,11 +14,14 @@
 }
 .nav__bg {
   position: absolute;
-  inset: 0;
-  background: rgba(254, 254, 254, 0.72);
-  -webkit-backdrop-filter: blur(16px) saturate(1.2);
-  backdrop-filter: blur(16px) saturate(1.2);
-  border-bottom: 1px solid rgba(5, 5, 5, 0.06);
+  /* extends 16px below the filter row so the fields never sit on the edge */
+  inset: 0 0 -16px 0;
+  background: rgba(254, 254, 254, 0.78);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow:
+    0 1px 0 rgba(5, 5, 5, 0.04),
+    0 18px 32px -24px rgba(5, 5, 5, 0.18);
   opacity: 0;
   pointer-events: none;
   transition:
@@ -31,7 +34,7 @@
   opacity: 1;
 }
 .nav[data-state="compact"] .nav__bg {
-  clip-path: inset(0 0 calc(100% - 80px) 0);
+  clip-path: inset(0 0 calc(100% - 80px) 0 round 0 0 0 0);
 }
 .nav__inner {
   position: relative;
@@ -70,16 +73,33 @@
   line-height: 1.2;
   letter-spacing: -0.54px;
   color: var(--ink);
-  text-decoration: underline;
-  text-decoration-thickness: from-font;
-  text-underline-position: from-font;
-  transition:
-    color 0.4s var(--ease-hover),
-    text-decoration-color 0.4s var(--ease-hover);
+  text-decoration: none;
+  padding-bottom: 2px;
+  /* resting underline from Figma */
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: color 0.4s var(--ease-hover);
 }
-.nav-link:hover {
+.nav-link::after {
+  /* accent underline draws left → right, retracts the same way back */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--orange);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.45s var(--ease-hover);
+}
+.nav-link:hover,
+.nav-link:focus-visible {
   color: var(--orange);
-  text-decoration-color: rgba(237, 53, 0, 0.45);
+}
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
 }
 .icon-btn {
   display: grid;
@@ -987,64 +1007,6 @@
 
 /* Global bento micro-interactions (pointer devices) */
 @media (hover: hover) and (pointer: fine) {
-  .bento-wrap:hover .bento {
-    translate: 0 -4px;
-  }
-  .bento-wrap:hover .bento:not(.bento--shadow-a):not(.bento--shadow-b) {
-    box-shadow: 0 24px 48px -24px rgba(5, 5, 5, 0.14);
-  }
-  .bento-wrap:hover .bento__icon {
-    scale: 1.1;
-    rotate: 8deg;
-  }
-  /* 02 – fan out */
-  [data-bento="02"]:hover [data-piece="back-l"] .piece__hover {
-    translate: -18px 4px;
-    rotate: -6deg;
-  }
-  [data-bento="02"]:hover [data-piece="back-r"] .piece__hover {
-    translate: 16px -6px;
-    rotate: 6deg;
-  }
-  [data-bento="02"]:hover [data-piece="front"] .piece__hover {
-    scale: 1.04;
-  }
-  /* 05 – collage expands */
-  [data-bento="05"]:hover [data-piece="fab-pink"] .piece__hover {
-    translate: 14px 10px;
-  }
-  [data-bento="05"]:hover [data-piece="fab-blue"] .piece__hover {
-    translate: -16px 6px;
-  }
-  [data-bento="05"]:hover [data-piece="img1"] .piece__hover {
-    translate: -10px -12px;
-    rotate: -3deg;
-  }
-  [data-bento="05"]:hover [data-piece="img2"] .piece__hover {
-    translate: 0 -6px;
-    scale: 1.05;
-  }
-  [data-bento="05"]:hover [data-piece="img3"] .piece__hover {
-    translate: 14px -4px;
-    rotate: 4deg;
-  }
-  /* 06 – lift foreground, push background */
-  [data-bento="06"]:hover [data-piece="front"] .piece__hover {
-    translate: 4px -10px;
-    scale: 1.03;
-    filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.12));
-  }
-  [data-bento="06"]:hover [data-piece="back"] .piece__hover {
-    translate: -8px 6px;
-    rotate: -2deg;
-  }
-  /* 01 – explode the bento fabric */
-  [data-bento="01"]:hover [data-fab-layer="0"] .fab__sep {
-    translate: 0 20px;
-  }
-  [data-bento="01"]:hover [data-fab-layer="2"] .fab__sep {
-    translate: 0 -24px;
-  }
   /* hero model cards */
   .model-card:hover {
     scale: 1.05;

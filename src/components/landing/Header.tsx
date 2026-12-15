@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useCart } from "../shop/cart";
+import { usePillIndicator } from "../ui/usePillIndicator";
 
 const FILTERS = [
   { id: "categories", label: "Categories", options: ["Pashmina", "Square", "Instant", "Bergo"] },
@@ -74,6 +75,7 @@ export function Header() {
   const [query, setQuery] = useState("");
   const rootRef = useRef<HTMLDivElement>(null);
   const { count, tick } = useCart();
+  const pillsRef = usePillIndicator<HTMLDivElement>(pill);
   const bagRef = useRef<HTMLButtonElement>(null);
 
   // Bag pulse + badge pop, only after an item has really landed in the cart.
@@ -173,7 +175,8 @@ export function Header() {
                   <img src="/img/icon-search.svg" alt="" width={20} height={20} />
                 </button>
               </form>
-              <div className="nav__pills" role="group" aria-label="Quick categories">
+              <div className="nav__pills pill-group pill-group--ink" role="group" aria-label="Quick categories" ref={pillsRef}>
+                <span className="pill-ind" aria-hidden />
                 {PILLS.map((p) => (
                   <button
                     key={p}

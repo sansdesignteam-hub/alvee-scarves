@@ -3,6 +3,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { FabricStack } from "./FabricStack";
 import { Pic } from "./Pic";
+import { CtaLink } from "../ui/Cta";
 
 type Model = { src: string; crop: { w: number; h: number; l: number; t: number }; alt: string };
 
@@ -147,11 +148,7 @@ export function Hero({
                 Expertly crafted with the finest materials to ensure an elegant, timeless look that you can enjoy every single day.
               </p>
               <div data-hero-cta className="hero__cta-wrap">
-                <span className="magnet" data-magnetic>
-                  <a href="#why" className="cta">
-                    <span className="cta__label">Shop Now</span>
-                  </a>
-                </span>
+                <CtaLink href="#why">Shop Now</CtaLink>
               </div>
             </div>
           </div>

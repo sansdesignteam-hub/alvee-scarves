@@ -4,6 +4,7 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { CtaLink } from "../ui/Cta";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -54,9 +55,9 @@ export function Footer() {
     () => {
       const mm = gsap.matchMedia();
       mm.add(
-        { desktop: "(min-width: 1024px)", mobile: "(max-width: 767px)", reduce: "(prefers-reduced-motion: reduce)", fine: "(hover: hover) and (pointer: fine)" },
+        { desktop: "(min-width: 1024px)", mobile: "(max-width: 767px)", reduce: "(prefers-reduced-motion: reduce)" },
         (ctx) => {
-          const { desktop, mobile, reduce, fine } = ctx.conditions as Record<string, boolean>;
+          const { desktop, mobile, reduce } = ctx.conditions as Record<string, boolean>;
           if (reduce) return;
           const f = desktop ? 1 : mobile ? 0.5 : 0.7;
 
@@ -79,24 +80,6 @@ export function Footer() {
             .from("[data-foot-col='3'] li, [data-foot-col='4'] li", { x: -10 * f, autoAlpha: 0, duration: 0.5, stagger: 0.05 }, 0.85)
             .from("[data-foot-bottom] > *", { y: 12 * f, autoAlpha: 0, duration: 0.6, stagger: 0.08 }, 1.05);
 
-          if (fine) {
-            const btn = root.current!.querySelector<HTMLElement>("[data-magnet]")!;
-            const qx = gsap.quickTo(btn, "x", { duration: 0.5, ease: "power3.out" });
-            const qy = gsap.quickTo(btn, "y", { duration: 0.5, ease: "power3.out" });
-            const zone = btn.parentElement!; // [data-cta-btn] padding = magnetic field
-            const mv = (e: PointerEvent) => {
-              const r = btn.getBoundingClientRect();
-              qx((e.clientX - (r.left + r.width / 2)) * 0.3);
-              qy((e.clientY - (r.top + r.height / 2)) * 0.3);
-            };
-            const out = () => (qx(0), qy(0));
-            zone.addEventListener("pointermove", mv);
-            zone.addEventListener("pointerleave", out);
-            return () => {
-              zone.removeEventListener("pointermove", mv);
-              zone.removeEventListener("pointerleave", out);
-            };
-          }
         },
       );
       return () => mm.revert();
@@ -124,11 +107,7 @@ export function Footer() {
           Explore our new seasonal premium collection.
         </p>
         <div data-cta-btn className="final__btn-zone">
-          <span className="magnet" data-magnet>
-            <a href="#featured" className="cta">
-              <span className="cta__label">Shop Now</span>
-            </a>
-          </span>
+          <CtaLink href="#featured">Shop Now</CtaLink>
         </div>
       </div>
 

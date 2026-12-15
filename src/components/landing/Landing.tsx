@@ -13,6 +13,7 @@ import { Collection } from "./Collection";
 import { Seasonal } from "./Seasonal";
 import { Footer } from "./Footer";
 import { CartProvider, useCart } from "../shop/cart";
+import { attachMagnets } from "../ui/magnet";
 
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, useGSAP);
 
@@ -223,45 +224,13 @@ function LandingInner() {
             hero.addEventListener("pointermove", onMove);
             hero.addEventListener("pointerleave", onLeave);
 
-            // magnetic Shop Now
-            const cta = one<HTMLElement>("[data-magnetic]");
-            const mx = gsap.quickTo(cta, "x", { duration: 0.5, ease: EASE });
-            const my = gsap.quickTo(cta, "y", { duration: 0.5, ease: EASE });
-            const onCtaMove = (e: PointerEvent) => {
-              const r = cta.getBoundingClientRect();
-              mx((e.clientX - (r.left + r.width / 2)) * 0.28);
-              my((e.clientY - (r.top + r.height / 2)) * 0.32);
-            };
-            const onCtaLeave = () => {
-              mx(0);
-              my(0);
-            };
-            cta.addEventListener("pointermove", onCtaMove);
-            cta.addEventListener("pointerleave", onCtaLeave);
-
-            // Card 04: exchange prominence of the two photos
-            const c4 = one<HTMLElement>('[data-bento="04"]');
-            const c4front = c4.querySelector<HTMLElement>('[data-piece="front"]')!;
-            const c4back = c4.querySelector<HTMLElement>('[data-piece="back"]')!;
-            const swap = gsap
-              .timeline({ paused: true, defaults: { duration: 0.5, ease: "power2.inOut" } })
-              .to(c4front.querySelector("[data-art-hover]"), { x: 46, y: 10, rotation: 7, scale: 0.96 }, 0)
-              .to(c4back.querySelector("[data-art-hover]"), { x: -14, y: -6, rotation: 4, scale: 1.04 }, 0)
-              .set(c4back, { zIndex: 3 }, 0.25)
-              .to(c4front.querySelector("[data-art-hover]"), { x: 30, y: 14, rotation: 9, duration: 0.3 }, 0.5)
-              .to(c4back.querySelector("[data-art-hover]"), { x: 8, y: -2, rotation: 8, scale: 1.05, duration: 0.3 }, 0.5);
-            const c4enter = () => swap.timeScale(1).play();
-            const c4leave = () => swap.timeScale(1.25).reverse();
-            c4.addEventListener("pointerenter", c4enter);
-            c4.addEventListener("pointerleave", c4leave);
+            // subtle magnetic pull on every primary CTA (3–5px)
+            const offMagnets = attachMagnets(document, 4);
 
             return () => {
               hero.removeEventListener("pointermove", onMove);
               hero.removeEventListener("pointerleave", onLeave);
-              cta.removeEventListener("pointermove", onCtaMove);
-              cta.removeEventListener("pointerleave", onCtaLeave);
-              c4.removeEventListener("pointerenter", c4enter);
-              c4.removeEventListener("pointerleave", c4leave);
+              offMagnets();
             };
           }
         },
@@ -327,7 +296,8 @@ function LandingInner() {
               const b = bentoSlot.getBoundingClientRect();
               const k = a.width / heroSlot.offsetWidth || 1; // hero canvas scale
               const cardY = Number(gsap.getProperty(bentoCard, "y")) || 0;
-              geom.x = (b.left - a.left) / k;
+              const cardX = Number(gsap.getProperty(bentoCard, "x")) || 0;
+              geom.x = (b.left - cardX - a.left) / k;
               geom.y = (b.top - cardY - a.top) / k;
               geom.s = b.width / a.width;
             };
@@ -398,50 +368,12 @@ function LandingInner() {
               y: (i: number) => (2 - i) * -22 - 30,
               autoAlpha: 0,
               duration: 0.8,
-              stagger: { each: 0.12, from: "end" },
+              stagger: { each: 0.14, from: "start" }, // green → pink → blue
               ease: EASE,
               scrollTrigger: { trigger: bentoCard, start: "top 78%" },
             });
           }
 
-          /* ───────── Section 02 — heading + bento reveals ───────── */
-          const why = one<HTMLElement>("[data-why]");
-          gsap
-            .timeline({ defaults: { ease: EASE }, scrollTrigger: { trigger: why, start: "top 72%" } })
-            .from("[data-why-eyebrow]", { y: 14 * f, autoAlpha: 0, duration: 0.7 })
-            .from("[data-why-line]", { yPercent: 110, duration: 0.9, stagger: 0.12 }, 0.12);
-
-          const D = 40 * f;
-          (q("[data-bento-row]") as HTMLElement[]).forEach((row) => {
-            const cards = row.querySelectorAll<HTMLElement>("[data-bento]");
-            const tl = gsap.timeline({ defaults: { ease: EASE }, scrollTrigger: { trigger: row, start: "top 85%" } });
-            tl.from(cards, { y: D, autoAlpha: 0, duration: 0.8, stagger: 0.12 }, 0);
-            cards.forEach((card, i) => {
-              const id = card.dataset.bento!;
-              const art = (name: string) => card.querySelector<HTMLElement>(`[data-piece="${name}"] [data-art]`)!;
-              const t0 = 0.15 + i * 0.12;
-              if (id === "02") {
-                tl.from(art("back-l"), { autoAlpha: 0, x: -24 * f, rotation: 6, duration: 0.8 }, t0)
-                  .from(art("back-r"), { autoAlpha: 0, x: 24 * f, rotation: -6, duration: 0.8 }, t0 + 0.06)
-                  .from(art("front"), { autoAlpha: 0, y: 36 * f, x: 18 * f, rotation: 7, duration: 0.9 }, t0 + 0.22);
-              } else if (id === "04" || id === "06") {
-                tl.from(art("back"), { autoAlpha: 0, y: 24 * f, rotation: -6, duration: 0.8 }, t0)
-                  .from(
-                    art("front"),
-                    id === "04"
-                      ? { autoAlpha: 0, y: 30 * f, x: 26 * f, rotation: 8, duration: 0.9 }
-                      : { autoAlpha: 0, y: 26 * f, scale: 0.92, duration: 0.9 },
-                    t0 + 0.18,
-                  );
-              } else if (id === "05") {
-                tl.from(art("fab-blue"), { autoAlpha: 0, x: -36 * f, duration: 0.8 }, t0)
-                  .from(art("fab-pink"), { autoAlpha: 0, x: 36 * f, y: 18 * f, duration: 0.8 }, t0 + 0.08)
-                  .from(art("img1"), { autoAlpha: 0, y: -34 * f, duration: 0.8 }, t0 + 0.16)
-                  .from(art("img2"), { autoAlpha: 0, scale: 0.86, duration: 0.85 }, t0 + 0.24)
-                  .from(art("img3"), { autoAlpha: 0, x: 30 * f, y: 10 * f, duration: 0.8 }, t0 + 0.32);
-              }
-            });
-          });
         },
       );
 

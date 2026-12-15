@@ -9,6 +9,8 @@ import { Pic } from "./Pic";
 import { Dropdown } from "./Header";
 import { Arrows, Stars } from "../shop/Arrows";
 import { AddButton } from "../shop/AddButton";
+import { CtaLink } from "../ui/Cta";
+import { usePillIndicator } from "../ui/usePillIndicator";
 import { FEATURED, FEATURED_FILTERS, rupiah, type Featured as Product } from "../shop/products";
 
 gsap.registerPlugin(Flip, ScrollTrigger, useGSAP);
@@ -60,6 +62,7 @@ export function Featured() {
   const [start, setStart] = useState(0);
   const [userPaused, setUserPaused] = useState(false);
   const flipState = useRef<Flip.FlipState | null>(null);
+  const pillsRef = usePillIndicator<HTMLDivElement>(filters.category);
   const busy = useRef(false);
   const holds = useRef(new Set<string>());
   const timer = useRef<gsap.core.Tween | null>(null);
@@ -358,9 +361,7 @@ export function Featured() {
               Skillfully designed using premium materials to provide a sophisticated, classic appearance that you can appreciate daily.
             </p>
             <div data-f-cta>
-              <a href="#all-products" className="cta">
-                <span className="cta__label">All Products</span>
-              </a>
+              <CtaLink href="#all-products">All Products</CtaLink>
             </div>
           </div>
         </div>
@@ -396,7 +397,8 @@ export function Featured() {
                 <img src="/img/icon-search.svg" alt="" width={20} height={20} />
               </button>
             </form>
-            <div className="nav__pills" role="group" aria-label="Quick categories">
+            <div className="nav__pills pill-group" role="group" aria-label="Quick categories" ref={pillsRef}>
+              <span className="pill-ind" aria-hidden />
               {PILLS.map((p) => (
                 <button key={p} type="button" className="pill pill--soft" aria-pressed={filters.category === p} onClick={() => setPill(p)} data-f-item>
                   {p}

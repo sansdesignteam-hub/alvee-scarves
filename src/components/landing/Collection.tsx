@@ -8,6 +8,7 @@ import { useGSAP } from "@gsap/react";
 import { Pic } from "./Pic";
 import { Arrows, Stars } from "../shop/Arrows";
 import { AddButton } from "../shop/AddButton";
+import { usePillIndicator } from "../ui/usePillIndicator";
 import { CATEGORIES, ROWS, rupiah, type ListProduct } from "../shop/products";
 
 gsap.registerPlugin(Flip, ScrollTrigger, useGSAP);
@@ -89,6 +90,7 @@ export function Collection() {
   const [luxOrder, setLuxOrder] = useState([0, 1, 2, 3]);
   const [row2, setRow2] = useState(ROWS[1].map((p) => p.id));
   const flip = useRef<Flip.FlipState | null>(null);
+  const pillsRef = usePillIndicator<HTMLDivElement>(cat);
   const luxBusy = useRef(false);
 
   const isOn = (p: ListProduct) => cat === "All products" || p.category === cat;
@@ -328,7 +330,8 @@ export function Collection() {
                 Our products bring elegance to your life.
               </p>
             </div>
-            <div className="ap__pills" role="group" aria-label="Filter products by category" data-ap-pills>
+            <div className="ap__pills pill-group" role="group" aria-label="Filter products by category" data-ap-pills ref={pillsRef}>
+              <span className="pill-ind" aria-hidden />
               {PILL_ROWS.map((row, i) => (
                 <div key={i} className="ap__pill-row">
                   {row.map((c) => (
