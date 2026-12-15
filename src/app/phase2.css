@@ -564,7 +564,7 @@
       0 6px 12px rgba(0, 0, 0, 0.1);
   }
   .fcard:hover .fcard__img > * {
-    scale: 1.05;
+    scale: 1.03;
   }
   /* while the photo grows, the + slides under a resting cursor; keep it inert until the
      grow has settled so it only reacts when the pointer is actually moved onto it */

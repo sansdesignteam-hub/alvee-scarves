@@ -16,7 +16,7 @@ import { FEATURED, FEATURED_FILTERS, rupiah, type Featured as Product } from "..
 gsap.registerPlugin(Flip, ScrollTrigger, useGSAP);
 
 const PILLS = ["Pashmina", "Square", "Instant"] as const;
-const AUTOPLAY_MS = 4500;
+const AUTOPLAY_MS = 5200;
 const COPIES = 3; // clone | real | clone, for a seamless loop
 
 type Filters = { category: string | null; color: string | null; material: string | null };

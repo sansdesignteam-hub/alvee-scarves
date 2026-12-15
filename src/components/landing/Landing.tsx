@@ -67,6 +67,36 @@ function LandingInner() {
         },
       });
 
+      /* ───────── Page colour flow (every mode) ─────────
+         Each section keeps its Figma tone while it fills the screen; in between, the page
+         colour eases from one tone to the next instead of switching at a hard edge. */
+      const flow: [string, string][] = [
+        ["#why", "#fafafa"],
+        ["#featured", "#fefefe"],
+        [".col", "#faf7f5"],
+        ["#seasonal", "#fefdfb"],
+        [".foot-wrap", "#f8f6f3"],
+      ];
+      html.classList.add("bg-flow");
+      html.style.setProperty("--page-bg", "#fefefe");
+      let prevTone = "#fefefe";
+      const flowTweens = flow.map(([sel, tone]) => {
+        const sec = document.querySelector(sel);
+        const from = prevTone;
+        prevTone = tone;
+        if (!sec) return null;
+        return gsap.fromTo(
+          html,
+          { "--page-bg": from },
+          {
+            "--page-bg": tone,
+            ease: "none",
+            immediateRender: false,
+            scrollTrigger: { trigger: sec, start: "top 85%", end: "top 30%", scrub: 0.6 },
+          },
+        );
+      });
+
       const mm = gsap.matchMedia();
 
       mm.add(
@@ -224,7 +254,7 @@ function LandingInner() {
             hero.addEventListener("pointerleave", onLeave);
 
             // subtle magnetic pull on every primary CTA (3–5px)
-            const offMagnets = attachMagnets(document, 4);
+            const offMagnets = attachMagnets(document, 3);
 
             return () => {
               hero.removeEventListener("pointermove", onMove);
@@ -393,6 +423,12 @@ function LandingInner() {
 
       return () => {
         navST.kill();
+        flowTweens.forEach((t) => {
+          t?.scrollTrigger?.kill();
+          t?.kill();
+        });
+        html.classList.remove("bg-flow");
+        html.style.removeProperty("--page-bg");
         mm.revert();
         root.current?.removeEventListener("click", onTap);
         window.removeEventListener("load", refresh);

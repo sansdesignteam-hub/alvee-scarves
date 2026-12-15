@@ -250,7 +250,7 @@ export function Why() {
               const py = (e.clientY - r.top) / r.height;
               surf.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
               surf.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
-              ry((px - 0.5) * 4.4); // ±2.2°
+              ry((px - 0.5) * 3.2); // ±1.6°
               rx((0.5 - py) * 4.4);
               cursor[id]?.({ x: px - 0.5, y: py - 0.5 });
             }) as EventListener);
@@ -353,7 +353,7 @@ export function Why() {
               gsap.killTweensOf([hf, hb]);
               loop?.kill();
               // settle any half-finished state first, then loop from rest
-              const settle = gsap.timeline({ onComplete: () => void (loop = build()) });
+              const settle = gsap.timeline({ onComplete: () => void (loop = build().timeScale(0.8)) });
               if (backOnTop) settle.to(hb, { x: D.x + 50, duration: 0.25 }).add(() => stack(false)).to([hb, hf], { x: 0, y: 0, rotation: 0, duration: 0.3 });
               else settle.to([hb, hf], { x: 0, y: 0, rotation: 0, duration: 0.2 });
               loop = settle as unknown as gsap.core.Timeline;
