@@ -9,6 +9,7 @@ import { Pic } from "./Pic";
 import { Arrows, Stars } from "../shop/Arrows";
 import { AddButton } from "../shop/AddButton";
 import { usePillIndicator } from "../ui/usePillIndicator";
+import { useAutoplay } from "../shop/useAutoplay";
 import { CATEGORIES, ROWS, rupiah, type ListProduct } from "../shop/products";
 
 gsap.registerPlugin(Flip, ScrollTrigger, useGSAP);
@@ -211,6 +212,22 @@ export function Collection() {
   useEffect(() => {
     moveLuxRef.current = moveLux;
   });
+
+  /* Auto-advance the colour deck; pauses on hover, focus, drag, offscreen, hidden tab,
+     reduced motion, or while the card is filtered out. Manual moves restart the timer. */
+  const {
+    ref: luxCellRef,
+    hold: luxHold,
+    bump: luxBump,
+  } = useAutoplay<HTMLDivElement>(() => moveLuxRef.current(1), 4200, 1600);
+  const luxStep = (dir: number) => {
+    moveLux(dir);
+    luxBump();
+  };
+  const luxHoldRef = useRef(luxHold);
+  useEffect(() => {
+    luxHoldRef.current = luxHold;
+  });
   useEffect(() => {
     const box = root.current?.querySelector<HTMLElement>("[data-lux]");
     if (!box) return;
@@ -243,6 +260,7 @@ export function Collection() {
         dragging = true;
         box.setPointerCapture(e.pointerId);
         box.dataset.dragging = "";
+        luxHoldRef.current("drag", true);
       }
       const r = dx > 0 ? dx * 0.35 : dx; // resist dragging the front card to the right
       gsap.set(front, { x: r, rotation: r * 0.03, y: -Math.min(6, Math.abs(r) * 0.04) });
@@ -252,6 +270,7 @@ export function Collection() {
       active = false;
       if (!dragging || !front) return;
       delete box.dataset.dragging;
+      luxHoldRef.current("drag", false);
       const v = dx / Math.max(1, performance.now() - t0);
       const far = Math.abs(dx) > box.offsetWidth * 0.18 || Math.abs(v) > 0.5;
       if (far && dx < 0) moveLuxRef.current(1);
@@ -353,6 +372,10 @@ export function Collection() {
 
   const [r1] = ROWS;
   const lux = r1[2];
+  const luxShown = isOn(lux);
+  useEffect(() => {
+    luxHold("filtered", !luxShown);
+  }, [luxShown, luxHold]);
   const row2Items = row2.map((id) => ROWS[1].find((p) => p.id === id)!);
 
   return (
@@ -450,11 +473,11 @@ export function Collection() {
                 </div>
               ))}
               <div className="ap__arrows ap__arrows--mid" data-row-arrows hidden={!isOn(lux)}>
-                <Arrows label={`${lux.name} colours`} onPrev={() => moveLux(-1)} onNext={() => moveLux(1)} />
+                <Arrows label={`${lux.name} colours`} onPrev={() => luxStep(-1)} onNext={() => luxStep(1)} />
               </div>
-              <div className="ap__cell ap__cell--wide" hidden={!isOn(lux)} data-pcell>
+              <div className="ap__cell ap__cell--wide" hidden={!isOn(lux)} data-pcell ref={luxCellRef}>
                 <ProductCard p={lux} variant={luxOrder[0]}>
-                  <LuxStack p={lux} order={luxOrder} onMove={moveLux} />
+                  <LuxStack p={lux} order={luxOrder} onMove={luxStep} />
                 </ProductCard>
               </div>
             </div>
