@@ -389,6 +389,21 @@
 .studio__mail:focus-visible .ulink {
   background-size: 100% 1px;
 }
+/* social column: arrow sits beside the underlined label */
+.foot__col[data-foot-col="3"] .ulink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-size: 0 1px;
+}
+.foot__col[data-foot-col="3"] .ulink:hover {
+  background-size: calc(100% - 24px) 1px;
+}
+.foot__col[data-foot-col="3"] .ulink:hover .studio__arrow,
+.foot__col[data-foot-col="3"] .ulink:focus-visible .studio__arrow {
+  translate: 3px -3px;
+  color: var(--orange);
+}
 .studio__arrow {
   width: 16px;
   height: 16px;
@@ -408,6 +423,9 @@
 }
 .studio__note {
   margin: 0;
+  justify-self: end;
+  align-self: end;
+  text-align: right;
   max-width: 440px;
   font-size: 16px;
   line-height: 1.6;
@@ -418,6 +436,10 @@
   color: var(--ink);
 }
 @media (max-width: 1023px) {
+  .studio__note {
+    justify-self: start;
+    text-align: left;
+  }
   .studio {
     grid-template-columns: 1fr;
     gap: 40px;

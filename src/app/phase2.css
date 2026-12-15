@@ -435,16 +435,18 @@
   --bg-skew: -5.3deg;
 }
 .fcard__stage {
+  /* the stage is always the tall height, so the row (and everything under it) never
+     changes size while cards grow and settle; only the photo and backdrop move inside */
   position: relative;
-  height: var(--stage-h);
-  transition: height 0.8s var(--ease-grow) var(--grow-delay, 0s);
+  height: calc(var(--cw) * 389.054 / 288);
 }
 .fcard__bg {
   position: absolute;
   left: 0;
-  top: 0;
+  bottom: 0;
   width: 96.44%;
-  height: 100%;
+  height: var(--stage-h);
+  transition: height 0.8s var(--ease-grow) var(--grow-delay, 0s);
   display: grid;
   place-items: center;
   pointer-events: none;
@@ -1525,6 +1527,7 @@ a.ulink--on:hover {
 /* ─────────────── Reduced motion ─────────────── */
 @media (prefers-reduced-motion: reduce) {
   .fcard__stage,
+  .fcard__bg,
   .fcard__bg > span,
   .fcard__photo,
   .fcard__img > *,
