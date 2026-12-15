@@ -147,9 +147,11 @@ export function Hero({
                 Expertly crafted with the finest materials to ensure an elegant, timeless look that you can enjoy every single day.
               </p>
               <div data-hero-cta className="hero__cta-wrap">
-                <a href="#why" className="cta" data-magnetic>
-                  <span className="cta__label">Shop Now</span>
-                </a>
+                <span className="magnet" data-magnetic>
+                  <a href="#why" className="cta">
+                    <span className="cta__label">Shop Now</span>
+                  </a>
+                </span>
               </div>
             </div>
           </div>

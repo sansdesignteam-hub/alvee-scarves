@@ -8,6 +8,11 @@ import { useGSAP } from "@gsap/react";
 import { Header } from "./Header";
 import { Hero } from "./Hero";
 import { Why } from "./Why";
+import { Featured } from "./Featured";
+import { Collection } from "./Collection";
+import { Seasonal } from "./Seasonal";
+import { Footer } from "./Footer";
+import { CartProvider, useCart } from "../shop/cart";
 
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin, useGSAP);
 
@@ -21,6 +26,15 @@ const HERO_LAYER_Y = [93.05, 52, 0];
 const BENTO_LAYER_Y_IN_HERO_UNITS = [86.43, 59.9, 0].map((v) => (v * 300.93) / 279.514);
 
 export function Landing() {
+  return (
+    <CartProvider>
+      <LandingInner />
+    </CartProvider>
+  );
+}
+
+function LandingInner() {
+  const cart = useCart();
   const root = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState<string | null>(null);
 
@@ -456,23 +470,31 @@ export function Landing() {
     { scope: root },
   );
 
+  // Smooth in-page navigation for every "#section" link (no scroll hijacking).
   const scrollToShop = contextSafe((e: React.MouseEvent<HTMLElement>) => {
-    const a = (e.target as HTMLElement).closest("a[href='#why']");
-    if (!a) return;
+    if (e.defaultPrevented) return;
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>("a[href^='#']");
+    const id = a?.getAttribute("href")?.slice(1);
+    const target = id ? document.getElementById(id) : null;
+    if (!a || !target) return;
     e.preventDefault();
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     gsap.to(window, {
-      scrollTo: { y: "#why", offsetY: 72 },
+      scrollTo: { y: target, offsetY: id === "top" ? 0 : 72 },
       duration: reduce ? 0 : 1.2,
       ease: EASE_2,
     });
-    (document.getElementById("why") as HTMLElement | null)?.focus({ preventScroll: true });
+    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
   });
 
-  const onAddToBag = contextSafe(() => {
-    const bag = document.querySelector("[data-bag]");
-    gsap.fromTo(bag, { scale: 1 }, { scale: 1.18, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out" });
-  });
+  // Hero glass card: the bag only reacts once the cart has really accepted it.
+  const onAddToBag = useCallback(() => {
+    cart.add({ id: "hero-pick", name: "Alvee Instant", price: 129000 }).catch(() => {
+      const btn = document.querySelector(".glass-card__add");
+      if (btn) gsap.fromTo(btn, { x: -4 }, { x: 0, duration: 0.4, ease: "elastic.out(1, 0.3)" });
+    });
+  }, [cart]);
 
   return (
     <div ref={root} onClick={scrollToShop}>
@@ -480,7 +502,11 @@ export function Landing() {
       <main>
         <Hero selected={selected} onSelect={onSelect} onAddToBag={onAddToBag} />
         <Why />
+        <Featured />
+        <Collection />
+        <Seasonal />
       </main>
+      <Footer />
     </div>
   );
 }

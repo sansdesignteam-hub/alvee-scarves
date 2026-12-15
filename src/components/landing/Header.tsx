@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { useCart } from "../shop/cart";
 
 const FILTERS = [
   { id: "categories", label: "Categories", options: ["Pashmina", "Square", "Instant", "Bergo"] },
@@ -10,7 +12,8 @@ const FILTERS = [
 
 const PILLS = ["Pashmina", "Square", "Instant"] as const;
 
-function Dropdown({
+export function Dropdown({
+  idPrefix = "dd",
   label,
   options,
   value,
@@ -18,6 +21,7 @@ function Dropdown({
   open,
   onOpenChange,
 }: {
+  idPrefix?: string;
   label: string;
   options: readonly string[];
   value: string | null;
@@ -25,7 +29,7 @@ function Dropdown({
   open: boolean;
   onOpenChange: (o: boolean) => void;
 }) {
-  const id = `dd-${label.toLowerCase()}`;
+  const id = `${idPrefix}-${label.toLowerCase()}`;
   return (
     <div className="nav-dd" data-open={open || undefined}>
       <button
@@ -69,6 +73,22 @@ export function Header() {
   const [pill, setPill] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const rootRef = useRef<HTMLDivElement>(null);
+  const { count, tick } = useCart();
+  const bagRef = useRef<HTMLButtonElement>(null);
+
+  // Bag pulse + badge pop, only after an item has really landed in the cart.
+  useEffect(() => {
+    if (!tick || !bagRef.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const icon = bagRef.current.querySelector("img");
+    const badge = bagRef.current.querySelector(".bag-badge");
+    const tl = gsap.timeline();
+    tl.fromTo(icon, { scale: 1 }, { scale: 1.2, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out" });
+    if (badge) tl.fromTo(badge, { scale: 0.4 }, { scale: 1, duration: 0.45, ease: "back.out(3)" }, 0.08);
+    return () => {
+      tl.kill();
+    };
+  }, [tick]);
 
   useEffect(() => {
     if (!openId) return;
@@ -104,8 +124,20 @@ export function Header() {
               <a href="#why" className="nav-link" data-nav-item>
                 FAQs
               </a>
-              <button type="button" className="icon-btn" aria-label="Shopping bag" data-nav-item data-bag>
+              <button
+                type="button"
+                className="icon-btn icon-btn--bag"
+                aria-label={count ? `Shopping bag, ${count} item${count > 1 ? "s" : ""}` : "Shopping bag, empty"}
+                data-nav-item
+                data-bag
+                ref={bagRef}
+              >
                 <img src="/img/icon-bag.svg" alt="" width={28} height={28} />
+                {count > 0 && (
+                  <span className="bag-badge" aria-hidden>
+                    {count > 99 ? "99+" : count}
+                  </span>
+                )}
               </button>
             </nav>
           </div>
