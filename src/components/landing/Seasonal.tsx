@@ -118,9 +118,9 @@ export function Seasonal() {
           const el = root.current!;
 
           const tl = gsap.timeline({ defaults: { ease: "power3.out" }, scrollTrigger: { trigger: el, start: "top 72%" } });
-          tl.from("[data-sea-eyebrow]", { y: 14 * f, autoAlpha: 0, duration: 0.7 })
+          tl.from("[data-sea-eyebrow]", { y: 14 * f, opacity: 0, duration: 0.7 })
             .from("[data-sea-line]", { yPercent: 110, duration: 0.9, stagger: 0.12 }, 0.1)
-            .from("[data-sea-desc]", { y: 16 * f, autoAlpha: 0, duration: 0.8 }, 0.35)
+            .from("[data-sea-desc]", { y: 16 * f, opacity: 0, duration: 0.8 }, 0.35)
             .fromTo(
               "[data-sea-main-enter]",
               { clipPath: "inset(0% 100% 0% 0% round 24px)" },
@@ -128,15 +128,15 @@ export function Seasonal() {
               0.15,
             )
             .from("[data-sea-main-enter] [data-slide-img]", { scale: 1.12, duration: 1.4 }, 0.15)
-            .from("[data-sea-model-enter]", { y: 70 * f, autoAlpha: 0, duration: 1 }, 0.4)
-            .from("[data-sea-arrows]", { autoAlpha: 0, y: 10, duration: 0.6, stagger: 0.1 }, 0.9);
+            .from("[data-sea-model-enter]", { y: 70 * f, opacity: 0, duration: 1 }, 0.4)
+            .from("[data-sea-arrows]", { opacity: 0, y: 10, duration: 0.6, stagger: 0.1 }, 0.9);
 
           // fabric stack assembles from an exploded state
           const layers = gsap.utils.toArray<HTMLElement>("[data-sea-layer-enter]");
           gsap
             .timeline({ scrollTrigger: { trigger: "[data-sea-fabric]", start: "top 85%" } })
-            .from(layers, { y: (i) => [70, 20, -40][i] * f, autoAlpha: 0, rotation: (i) => [-6, 4, -3][i], duration: 1, stagger: 0.12, ease: "power3.out" })
-            .from("[data-sea-caption] p", { y: 14 * f, autoAlpha: 0, duration: 0.7, stagger: 0.1, ease: "power3.out" }, 0.4)
+            .from(layers, { y: (i) => [70, 20, -40][i] * f, opacity: 0, rotation: (i) => [-6, 4, -3][i], duration: 1, stagger: 0.12, ease: "power3.out" })
+            .from("[data-sea-caption] p", { y: 14 * f, opacity: 0, duration: 0.7, stagger: 0.1, ease: "power3.out" }, 0.4)
             .fromTo(
               "[data-sea-display-enter]",
               { clipPath: "inset(100% 0% 0% 0% round 24px)" },

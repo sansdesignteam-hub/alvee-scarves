@@ -341,8 +341,8 @@ export function Collection() {
               0.35,
             )
             .from("[data-brand-pill] [data-pill-img]", { scale: 1.25, duration: 1.2, stagger: 0.15 }, 0.35)
-            .from("[data-mini-fab]", { y: 18 * f, autoAlpha: 0, rotation: -8, duration: 0.8, stagger: 0.1 }, 0.45)
-            .from("[data-brand-sub]", { y: 16 * f, autoAlpha: 0, duration: 0.8, stagger: 0.1 }, 0.6);
+            .from("[data-mini-fab]", { y: 18 * f, opacity: 0, rotation: -8, duration: 0.8, stagger: 0.1 }, 0.45)
+            .from("[data-brand-sub]", { y: 16 * f, opacity: 0, duration: 0.8, stagger: 0.1 }, 0.6);
 
           // restrained ambient fallback for the inline images (no alternates in Figma)
           tl.add(() => {
@@ -355,8 +355,8 @@ export function Collection() {
           gsap
             .timeline({ defaults: { ease: "power3.out" }, scrollTrigger: { trigger: "[data-ap-head]", start: "top 80%" } })
             .from("[data-ap-line]", { yPercent: 110, duration: 0.9 })
-            .from("[data-ap-sub]", { y: 14 * f, autoAlpha: 0, duration: 0.7 }, 0.15)
-            .from("[data-ap-pills] .pill", { y: 12 * f, autoAlpha: 0, duration: 0.5, stagger: 0.05 }, 0.2);
+            .from("[data-ap-sub]", { y: 14 * f, opacity: 0, duration: 0.7 }, 0.15)
+            .from("[data-ap-pills] .pill", { y: 12 * f, opacity: 0, duration: 0.5, stagger: 0.05 }, 0.2);
 
           // row-by-row reveals with image masks
           (gsap.utils.toArray(el.querySelectorAll("[data-row]")) as HTMLElement[]).forEach((row) => {
@@ -365,16 +365,16 @@ export function Collection() {
             cards.forEach((c, i) => {
               const t0 = i * 0.12;
               rtl
-                .from(c.querySelectorAll("[data-pc-text]"), { y: 16 * f, autoAlpha: 0, duration: 0.7, stagger: 0.06, ease: "power3.out" }, t0)
+                .from(c.querySelectorAll("[data-pc-text]"), { y: 16 * f, opacity: 0, duration: 0.7, stagger: 0.06, ease: "power3.out" }, t0)
                 .fromTo(
                   c.querySelector("[data-pc-media]"),
                   { clipPath: "inset(100% 0% 0% 0% round 24px)" },
                   { clipPath: "inset(0% 0% 0% 0% round 24px)", duration: 0.9, ease: "power2.inOut", clearProps: "clipPath" },
                   t0 + 0.15,
                 )
-                .from(c.querySelector(".pcard__foot"), { scale: 0.6, autoAlpha: 0, duration: 0.5, ease: "back.out(2)" }, t0 + 0.55);
+                .from(c.querySelector(".pcard__foot"), { scale: 0.6, opacity: 0, duration: 0.5, ease: "back.out(2)" }, t0 + 0.55);
             });
-            rtl.from(row.querySelectorAll("[data-row-arrows]"), { autoAlpha: 0, y: 10, duration: 0.6, ease: "power3.out" }, 0.4);
+            rtl.from(row.querySelectorAll("[data-row-arrows]"), { opacity: 0, y: 10, duration: 0.6, ease: "power3.out" }, 0.4);
           });
         },
       );

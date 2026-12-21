@@ -161,7 +161,7 @@ export function Header() {
                   </div>
                 ))}
               </div>
-              <form className="nav-field nav-field--search" role="search" data-nav-item onSubmit={(e) => e.preventDefault()}>
+              <form className="nav-field nav-field--search" role="search" aria-label="Search the shop" data-nav-item onSubmit={(e) => e.preventDefault()}>
                 <label htmlFor="site-search" className="sr-only">
                   Search
                 </label>

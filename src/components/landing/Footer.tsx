@@ -42,7 +42,7 @@ const COLS: { head: string; title: string; items: Item[] }[] = [
       { label: "Behance", href: "https://www.behance.net/sansbrothers", external: true },
       { label: "Instagram", href: "https://www.instagram.com/hellosansbrothers/", external: true },
       { label: "LinkedIn", href: "https://www.linkedin.com/company/hello-sans-brothers/", external: true },
-      { label: "Contra", href: "https://contra.com/sansbrothers", external: true },
+      { label: "Contra", href: "https://contra.com/sansbrothers/work", external: true },
     ],
   },
   {
@@ -72,22 +72,22 @@ export function Footer() {
           // 07 — final CTA
           gsap
             .timeline({ defaults: { ease: "power3.out" }, scrollTrigger: { trigger: "[data-cta-block]", start: "top 78%" } })
-            .from("[data-cta-glow]", { autoAlpha: 0, scale: 0.7, duration: 1.4, ease: "power2.out" }, 0)
+            .from("[data-cta-glow]", { opacity: 0, scale: 0.7, duration: 1.4, ease: "power2.out" }, 0)
             .from("[data-cta-line]", { yPercent: 110, duration: 0.9, stagger: 0.12 }, 0)
-            .from("[data-cta-sub]", { y: 14 * f, autoAlpha: 0, duration: 0.7 }, 0.3)
-            .fromTo("[data-cta-btn]", { scale: 0.95, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.6 }, 0.45);
+            .from("[data-cta-sub]", { y: 14 * f, opacity: 0, duration: 0.7 }, 0.3)
+            .fromTo("[data-cta-btn]", { scale: 0.95, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6 }, 0.45);
 
           // 08 — footer curtain: the block unveils upward, then its parts in order
           const foot = root.current!.querySelector("[data-foot]");
           gsap
             .timeline({ defaults: { ease: "power3.out" }, scrollTrigger: { trigger: foot, start: "top 88%" } })
             .fromTo(foot, { clipPath: "inset(18% 0% 0% 0%)", y: 40 * f }, { clipPath: "inset(0% 0% 0% 0%)", y: 0, duration: 1.1, ease: "power2.inOut", clearProps: "clipPath" })
-            .from("[data-foot-logo]", { y: 20 * f, autoAlpha: 0, duration: 0.7 }, 0.35)
+            .from("[data-foot-logo]", { y: 20 * f, opacity: 0, duration: 0.7 }, 0.35)
             .from("[data-foot-rule]", { scaleX: 0, transformOrigin: "0% 50%", duration: 0.9, stagger: 0.1, ease: "power2.inOut" }, 0.45)
-            .from("[data-foot-col]", { y: 24 * f, autoAlpha: 0, duration: 0.8, stagger: 0.1 }, 0.5)
-            .from("[data-foot-col='3'] li, [data-foot-col='4'] li", { x: -10 * f, autoAlpha: 0, duration: 0.5, stagger: 0.05 }, 0.85)
-            .from("[data-foot-studio] .studio__block, [data-foot-studio] .studio__note", { y: 18 * f, autoAlpha: 0, duration: 0.7, stagger: 0.1 }, 0.95)
-            .from("[data-foot-bottom] > *", { y: 12 * f, autoAlpha: 0, duration: 0.6, stagger: 0.08 }, 1.05);
+            .from("[data-foot-col]", { y: 24 * f, opacity: 0, duration: 0.8, stagger: 0.1 }, 0.5)
+            .from("[data-foot-col='3'] li, [data-foot-col='4'] li", { x: -10 * f, opacity: 0, duration: 0.5, stagger: 0.05 }, 0.85)
+            .from("[data-foot-studio] .studio__block, [data-foot-studio] .studio__note", { y: 18 * f, opacity: 0, duration: 0.7, stagger: 0.1 }, 0.95)
+            .from("[data-foot-bottom] > *", { y: 12 * f, opacity: 0, duration: 0.6, stagger: 0.08 }, 1.05);
 
         },
       );
@@ -180,7 +180,7 @@ export function Footer() {
             <a href="https://www.sansbrothers.com/" target="_blank" rel="noopener noreferrer" className="ulink studio__brand">
               Sans Brothers
             </a>
-            . Alvee Scarves is not for sale and all shop data is simulated.
+            . Alvee Scarves is a concept project and is not for sale. Product images are AI-generated or edited, and all shop data is simulated.
           </p>
         </div>
         <div className="foot__bottom" data-foot-bottom>

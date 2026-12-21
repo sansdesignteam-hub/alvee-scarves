@@ -332,24 +332,24 @@ export function Featured() {
           const el = root.current!;
           gsap
             .timeline({ defaults: { ease: "power3.out" }, scrollTrigger: { trigger: el, start: "top 75%" } })
-            .from("[data-f-eyebrow]", { y: 14 * f, autoAlpha: 0, duration: 0.7 })
+            .from("[data-f-eyebrow]", { y: 14 * f, opacity: 0, duration: 0.7 })
             .from("[data-f-line]", { yPercent: 110, duration: 0.9, stagger: 0.12 }, 0.1)
-            .from("[data-f-desc]", { y: 18 * f, autoAlpha: 0, duration: 0.8 }, 0.3)
-            .from("[data-f-cta]", { scale: 0.95, autoAlpha: 0, duration: 0.6 }, 0.45);
+            .from("[data-f-desc]", { y: 18 * f, opacity: 0, duration: 0.8 }, 0.3)
+            .from("[data-f-cta]", { scale: 0.95, opacity: 0, duration: 0.6 }, 0.45);
 
           const bar = gsap.timeline({ defaults: { ease: "power2.inOut" }, scrollTrigger: { trigger: "[data-f-banner]", start: "top 85%" } });
           bar
             .fromTo("[data-f-banner]", { clipPath: "inset(0% 100% 0% 0% round 0px)" }, { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 0.9 })
-            .from("[data-f-banner] p", { autoAlpha: 0, y: 8, duration: 0.6, ease: "power3.out" }, 0.45)
+            .from("[data-f-banner] p", { opacity: 0, y: 8, duration: 0.6, ease: "power3.out" }, 0.45)
             .fromTo("[data-f-filters]", { clipPath: "inset(-20% 100% -400% 0%)" }, { clipPath: "inset(-20% 0% -400% 0%)", duration: 1, clearProps: "clipPath" }, 0.2)
-            .from("[data-f-filters] [data-f-item]", { autoAlpha: 0, x: 16 * f, duration: 0.6, stagger: 0.06, ease: "power3.out" }, 0.35);
+            .from("[data-f-filters] [data-f-item]", { opacity: 0, x: 16 * f, duration: 0.6, stagger: 0.06, ease: "power3.out" }, 0.35);
 
           const real = el.querySelectorAll("[data-fcard]:not([data-clone])");
           gsap
             .timeline({ scrollTrigger: { trigger: "[data-fcarousel]", start: "top 80%" } })
-            .from(real, { x: 90 * f, autoAlpha: 0, duration: 0.9, stagger: 0.12, ease: "power3.out" })
+            .from(real, { x: 90 * f, opacity: 0, duration: 0.9, stagger: 0.12, ease: "power3.out" })
             .from(el.querySelectorAll("[data-fcard]:not([data-clone]) .fcard__bg"), { rotation: 9.79, duration: 1, stagger: 0.12, ease: "power3.out" }, 0.15)
-            .from("[data-f-arrows]", { autoAlpha: 0, y: 10, duration: 0.6, ease: "power3.out" }, 0.3);
+            .from("[data-f-arrows]", { opacity: 0, y: 10, duration: 0.6, ease: "power3.out" }, 0.3);
 
           // 03 → 04: outgoing composition drifts up while the neutral section arrives
           gsap.to("[data-f-parallax]", {
@@ -417,7 +417,7 @@ export function Featured() {
                 </div>
               ))}
             </div>
-            <form className="nav-field nav-field--search" role="search" data-f-item onSubmit={(e) => e.preventDefault()}>
+            <form className="nav-field nav-field--search" role="search" aria-label="Search featured products" data-f-item onSubmit={(e) => e.preventDefault()}>
               <label htmlFor="feat-search" className="sr-only">
                 Search featured products
               </label>

@@ -163,7 +163,7 @@ export function Why() {
           /* ───────── Heading ───────── */
           gsap
             .timeline({ defaults: { ease: EASE }, scrollTrigger: { trigger: el, start: "top 72%" } })
-            .from("[data-why-eyebrow]", { y: 14 * f, autoAlpha: 0, duration: 0.7 })
+            .from("[data-why-eyebrow]", { y: 14 * f, opacity: 0, duration: 0.7 })
             .from("[data-why-line]", { yPercent: 110, duration: 0.9, stagger: 0.12 }, 0.12);
 
           /* ───────── Progressive bento assembly ───────── */
@@ -178,27 +178,27 @@ export function Why() {
           const enter = (c: HTMLElement, delay: number) => {
             const id = c.dataset.bento!;
             const tl = gsap.timeline({ delay, defaults: { ease: EASE, duration: 0.75 } });
-            tl.to(c, { x: 0, y: 0, autoAlpha: 1, duration: 0.8 }, 0);
+            tl.to(c, { x: 0, y: 0, opacity: 1, duration: 0.8 }, 0);
             if (id === "02") {
-              tl.from(art(c, "back-l"), { autoAlpha: 0, y: 24 * f, rotation: -5, duration: 0.7 }, 0.18)
-                .from(art(c, "back-r"), { autoAlpha: 0, y: 24 * f, x: 10 * f, rotation: 5, duration: 0.7 }, 0.28)
-                .from(art(c, "front"), { autoAlpha: 0, x: -42 * f, y: 26 * f, rotation: -7, duration: 0.8 }, 0.46);
+              tl.from(art(c, "back-l"), { opacity: 0, y: 24 * f, rotation: -5, duration: 0.7 }, 0.18)
+                .from(art(c, "back-r"), { opacity: 0, y: 24 * f, x: 10 * f, rotation: 5, duration: 0.7 }, 0.28)
+                .from(art(c, "front"), { opacity: 0, x: -42 * f, y: 26 * f, rotation: -7, duration: 0.8 }, 0.46);
             } else if (id === "04") {
-              tl.from(art(c, "back"), { autoAlpha: 0, scale: 0.94, y: 12 * f, duration: 0.7 }, 0.2).from(
+              tl.from(art(c, "back"), { opacity: 0, scale: 0.94, y: 12 * f, duration: 0.7 }, 0.2).from(
                 art(c, "front"),
-                { autoAlpha: 0, rotation: 7, scale: 0.9, transformOrigin: "60% 80%", duration: 0.8 },
+                { opacity: 0, rotation: 7, scale: 0.9, transformOrigin: "60% 80%", duration: 0.8 },
                 0.42,
               );
             } else if (id === "05") {
-              tl.from(art(c, "fab-blue"), { autoAlpha: 0, x: -40 * f, y: 10 * f, rotation: -8 }, 0.18)
-                .from(art(c, "fab-pink"), { autoAlpha: 0, x: 40 * f, y: 22 * f, rotation: 8 }, 0.26)
-                .from(art(c, "img1"), { autoAlpha: 0, y: -30 * f, rotation: -5, scale: 0.94 }, 0.36)
-                .from(art(c, "img2"), { autoAlpha: 0, scale: 0.86, rotation: -6 }, 0.46)
-                .from(art(c, "img3"), { autoAlpha: 0, x: 26 * f, rotation: 8, scale: 0.92 }, 0.56);
+              tl.from(art(c, "fab-blue"), { opacity: 0, x: -40 * f, y: 10 * f, rotation: -8 }, 0.18)
+                .from(art(c, "fab-pink"), { opacity: 0, x: 40 * f, y: 22 * f, rotation: 8 }, 0.26)
+                .from(art(c, "img1"), { opacity: 0, y: -30 * f, rotation: -5, scale: 0.94 }, 0.36)
+                .from(art(c, "img2"), { opacity: 0, scale: 0.86, rotation: -6 }, 0.46)
+                .from(art(c, "img3"), { opacity: 0, x: 26 * f, rotation: 8, scale: 0.92 }, 0.56);
             } else if (id === "06") {
-              tl.from(art(c, "back"), { autoAlpha: 0, x: -18 * f, duration: 0.7 }, 0.2).from(
+              tl.from(art(c, "back"), { opacity: 0, x: -18 * f, duration: 0.7 }, 0.2).from(
                 art(c, "front"),
-                { autoAlpha: 0, y: 30 * f, scale: 0.95, duration: 0.75 },
+                { opacity: 0, y: 30 * f, scale: 0.95, duration: 0.75 },
                 0.42,
               );
             }
@@ -206,7 +206,7 @@ export function Why() {
           };
           // cards wait off-position until their own batch fires (card 01's offset is
           // compensated by the fabric flight's measure())
-          el.querySelectorAll<HTMLElement>("[data-bento]").forEach((c) => gsap.set(c, { ...FROM[c.dataset.bento!], autoAlpha: 0 }));
+          el.querySelectorAll<HTMLElement>("[data-bento]").forEach((c) => gsap.set(c, { ...FROM[c.dataset.bento!], opacity: 0 }));
           ScrollTrigger.batch(el.querySelectorAll<HTMLElement>("[data-bento]"), {
             start: "top 86%",
             interval: 0.12,

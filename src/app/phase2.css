@@ -24,7 +24,7 @@
   color: var(--body);
 }
 .muted {
-  color: #8c8c8c;
+  color: #737373;
 }
 .ink {
   color: var(--ink);
@@ -702,7 +702,7 @@
   color: #000;
 }
 .brand__sub .brand__sub-muted {
-  color: #8c8c8c;
+  color: #707070;
 }
 
 .ap {
@@ -1265,7 +1265,7 @@ a.ulink--on:hover {
 }
 .foot__credit {
   font-size: 14px;
-  color: #8c8c8c;
+  color: #6b6b6b;
 }
 .foot__privacy {
   text-align: right;
@@ -1400,6 +1400,7 @@ a.ulink--on:hover {
   }
   .eyebrow {
     font-size: 18px;
+    color: #6e6e6e;
   }
   .h2,
   .brand__title {
@@ -1494,9 +1495,23 @@ a.ulink--on:hover {
   .ap__row {
     row-gap: 40px;
   }
+  /* phones: each row's arrows tuck in beside the last card's + button instead of floating
+     on their own line (row 1 = Lux deck controls, row 2 = row shuffle) */
+  .ap__row--1 .ap__arrows--mid,
   .ap__arrows--end {
-    order: -1;
-    margin-left: auto;
+    order: 99;
+    flex-basis: 100%;
+    justify-content: flex-start;
+    margin: -80px 0 0; /* row gap (40) + the + row (40) */
+    position: relative;
+    top: -32px; /* the last card carries extra bottom space; measured at 375–430 */
+    min-height: var(--ap-foot-h, 44px);
+    align-items: center;
+    pointer-events: none;
+  }
+  .ap__row--1 .ap__arrows--mid > *,
+  .ap__arrows--end > * {
+    pointer-events: auto;
   }
   .sea__left {
     flex-direction: column;

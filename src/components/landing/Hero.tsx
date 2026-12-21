@@ -98,7 +98,7 @@ function Phone({ selected }: { selected: string | null }) {
         </div>
         <div className="phone__pill">
           <span className="phone__lens" aria-hidden>
-            <img src="/img/phone-lens1.svg" alt="" />
+            <img src="/img/phone-lens1.svg" alt="" width={12} height={12} />
           </span>
         </div>
         <span className="phone__rim phone__rim--blur" aria-hidden />
@@ -170,10 +170,10 @@ export function Hero({
             </StageItem>
 
             <StageItem name="l1" x={47.5} y={300} w={230.667} h={291} z={3} className="st-left">
-              <ModelCard id="l1" mirrored selected={selected === "l1"} onSelect={onSelect} sizes="(max-width: 767px) 120px, 240px" />
+              <ModelCard id="l1" mirrored selected={selected === "l1"} onSelect={onSelect} sizes="(max-width: 767px) 180px, 240px" />
             </StageItem>
             <StageItem name="l2" x={294.167} y={300} w={230.667} h={291} z={3} className="st-left">
-              <ModelCard id="l2" bordered selected={selected === "l2"} onSelect={onSelect} sizes="(max-width: 767px) 120px, 240px" />
+              <ModelCard id="l2" bordered selected={selected === "l2"} onSelect={onSelect} sizes="(max-width: 767px) 180px, 240px" />
             </StageItem>
             <StageItem name="glass" x={540.833} y={300} w={230.667} h={291} z={3} className="st-left">
               <div className="glass-card">
@@ -184,10 +184,10 @@ export function Hero({
             </StageItem>
 
             <StageItem name="r1" x={885} y={673} w={230.667} h={291} z={3} className="st-right">
-              <ModelCard id="r1" mirrored selected={selected === "r1"} onSelect={onSelect} sizes="(max-width: 767px) 120px, 240px" />
+              <ModelCard id="r1" mirrored selected={selected === "r1"} onSelect={onSelect} sizes="(max-width: 767px) 180px, 240px" />
             </StageItem>
             <StageItem name="r2" x={1131.667} y={673} w={230.667} h={291} z={3} className="st-right">
-              <ModelCard id="r2" bordered selected={selected === "r2"} onSelect={onSelect} sizes="(max-width: 767px) 120px, 240px" />
+              <ModelCard id="r2" bordered selected={selected === "r2"} onSelect={onSelect} sizes="(max-width: 767px) 180px, 240px" />
             </StageItem>
 
             <StageItem name="seller" x={1061} y={110} w={300.93} h={413} z={4} className="st-info">
