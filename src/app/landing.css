@@ -526,19 +526,16 @@
 }
 .phone__swap {
   /* opaque panel over the screen's own photo, so the original model never shows through
-     the selected (cut-out) model; it fades into the screen's white text area instead */
+     the selected (cut-out) model. It reaches down to just above "Modest," and its last few
+     percent fade out, so it melts into the screen's own grey-to-white gradient instead of
+     ending on a hard shaded line. */
   position: absolute;
-  inset: 0 0 41.5% 0;
+  inset: 0 0 40.6% 0;
   opacity: 0;
-  background: linear-gradient(to bottom, #f2f2f2, #f7f7f7 60%, #fff);
+  background: linear-gradient(to bottom, #f2f2f2, #f5f5f5 70%, #f1f1f1);
+  -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
   transition: opacity 0.6s var(--ease-hover);
-}
-.phone__swap::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 55%, #fff 97%);
-  pointer-events: none;
 }
 .phone__swap[data-active] {
   opacity: 1;
