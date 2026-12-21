@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
@@ -41,6 +41,14 @@ function LandingInner() {
   const [selected, setSelected] = useState<string | null>(null);
 
   const onSelect = useCallback((id: string) => setSelected((s) => (s === id ? null : id)), []);
+
+  // Esc restores the original hero screen
+  useEffect(() => {
+    if (!selected) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setSelected(null);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selected]);
 
   const { contextSafe } = useGSAP(
     () => {

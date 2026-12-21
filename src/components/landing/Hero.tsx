@@ -84,7 +84,7 @@ function ModelCard({
   );
 }
 
-function Phone({ selected }: { selected: string | null }) {
+function Phone({ selected, onReset }: { selected: string | null; onReset: () => void }) {
   return (
     <div className="phone-box">
       <div className="phone" data-phone>
@@ -95,6 +95,21 @@ function Phone({ selected }: { selected: string | null }) {
               <Pic src={m.src} sizes="(max-width: 767px) 200px, 480px" fit="cover" position="50% 18%" />
             </span>
           ))}
+          <button
+            type="button"
+            className="phone__reset"
+            data-visible={selected ? true : undefined}
+            tabIndex={selected ? 0 : -1}
+            aria-hidden={!selected}
+            onClick={onReset}
+            aria-label="Back to the original look"
+          >
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden>
+              <path d="M3.5 6.5A5 5 0 1 1 3 9.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+              <path d="M3 3v3.5h3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            Original
+          </button>
         </div>
         <div className="phone__pill">
           <span className="phone__lens" aria-hidden>
@@ -165,7 +180,7 @@ export function Hero({
 
             <StageItem name="phone" x={446} y={0} w={498.611} h={792.214} z={2}>
               <div data-tilt className="st-fill tilt">
-                <Phone selected={selected} />
+                <Phone selected={selected} onReset={() => selected && onSelect(selected)} />
               </div>
             </StageItem>
 

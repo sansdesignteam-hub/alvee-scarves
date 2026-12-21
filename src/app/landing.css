@@ -542,6 +542,71 @@
 .phone__swap[data-active] {
   opacity: 1;
 }
+/* appears only while a model is picked; tapping it (or Esc / tapping the active card) restores the original screen */
+.phone__reset {
+  position: absolute;
+  right: 18px;
+  top: 64px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px 7px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(18, 17, 16, 0.55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  font: 500 13px/1 var(--font-sans);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition:
+    opacity 0.45s var(--ease-hover),
+    transform 0.45s var(--ease-hover),
+    background-color 0.3s var(--ease-hover);
+}
+.phone__reset[data-visible] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+  transition-delay: 0.2s, 0.2s, 0s;
+}
+.phone__reset:hover {
+  background: rgba(18, 17, 16, 0.78);
+}
+.phone__reset:active {
+  transform: scale(0.96);
+}
+.phone__reset:focus-visible {
+  outline: 2px solid #ed3500;
+  outline-offset: 3px;
+}
+.phone__reset svg {
+  transition: transform 0.45s var(--ease-hover);
+}
+.phone__reset:hover svg {
+  transform: rotate(-60deg);
+}
+/* the stage is scaled down ~0.44 on phones, so the pill is drawn larger to stay legible and tappable */
+@media (max-width: 767px) {
+  .phone__reset {
+    top: 66px;
+    right: 16px;
+    gap: 8px;
+    padding: 13px 18px 13px 15px;
+    font-size: 20px;
+    border-width: 2px;
+  }
+  .phone__reset svg {
+    width: 20px;
+    height: 20px;
+  }
+}
 .phone__pill {
   position: absolute;
   top: 3.3%;
