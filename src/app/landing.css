@@ -524,12 +524,20 @@
   isolation: isolate;
 }
 .phone__swap {
+  /* opaque panel over the screen's own photo, so the original model never shows through
+     the selected (cut-out) model; it fades into the screen's white text area instead */
   position: absolute;
-  inset: 0 0 38% 0;
+  inset: 0 0 41.5% 0;
   opacity: 0;
+  background: linear-gradient(to bottom, #f2f2f2, #f7f7f7 60%, #fff);
   transition: opacity 0.6s var(--ease-hover);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0 55%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0 55%, transparent 100%);
+}
+.phone__swap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 55%, #fff 97%);
+  pointer-events: none;
 }
 .phone__swap[data-active] {
   opacity: 1;

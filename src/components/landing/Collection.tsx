@@ -96,8 +96,10 @@ export function Collection() {
 
   const isOn = (p: ListProduct) => cat === "All products" || p.category === cat;
 
+  const gridH = useRef(0);
   const snapshot = (sel: string) => {
     const els = root.current?.querySelectorAll(sel);
+    gridH.current = root.current?.querySelector<HTMLElement>(".ap__grid")?.offsetHeight ?? 0;
     if (els?.length) flip.current = Flip.getState(els, { props: "opacity" });
   };
 
@@ -128,9 +130,20 @@ export function Collection() {
     flip.current = null;
     if (!state) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // While Flip lifts the cards out of flow (absolute), the grid would collapse and the
+    // Seasonal section below would jump up over the cards. Hold the grid at its old height
+    // and ease it to the new one, then let ScrollTrigger re-measure the page.
+    const grid = root.current!.querySelector<HTMLElement>(".ap__grid");
+    const toH = grid?.offsetHeight ?? 0;
+    const dur = reduce ? 0 : 0.75;
+    if (grid && gridH.current) {
+      gsap.killTweensOf(grid, "height");
+      gsap.fromTo(grid, { height: gridH.current }, { height: toH, duration: dur, ease: "power2.inOut", clearProps: "height" });
+    }
     Flip.from(state, {
       targets: root.current!.querySelectorAll("[data-pcell], [data-row-arrows]"),
-      duration: reduce ? 0 : 0.75,
+      onComplete: () => ScrollTrigger.refresh(),
+      duration: dur,
       ease: "power2.inOut",
       absolute: true,
       scale: true,

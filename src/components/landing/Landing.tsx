@@ -66,6 +66,11 @@ function LandingInner() {
           // (logo, links, bag) in both directions.
           setNav(y < 24 ? "top" : "compact");
         },
+        // a refresh (e.g. after filtering products) briefly measures at scroll 0;
+        // re-read the real position afterwards so the nav doesn't jump back to "top"
+        onRefresh() {
+          setNav(window.scrollY < 24 ? "top" : "compact");
+        },
       });
 
       /* ───────── Page colour flow (every mode) ─────────

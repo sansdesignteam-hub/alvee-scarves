@@ -49,7 +49,7 @@ const COLS: { head: string; title: string; items: Item[] }[] = [
     head: "Office",
     title: "Alvee official",
     items: [
-      { label: "+12 345 678 9", href: "tel:+123456789" },
+      { label: "hello@sansbrothers.com", href: "mailto:hello@sansbrothers.com" },
       { label: "Ponorogo, Indonesia", href: "https://maps.google.com/?q=Ponorogo%2C%20Indonesia", external: true },
       { label: "09.00 AM - 05.00 PM", href: "" },
     ],

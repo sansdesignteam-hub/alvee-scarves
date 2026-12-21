@@ -87,7 +87,7 @@
   background: #f9f1f0;
   border-color: #e8e8e8;
   font-weight: 700;
-  color: #707070;
+  color: #5e5e5e;
 }
 .pill--soft:hover {
   background: #f4e6e3;
@@ -793,7 +793,7 @@
   font-size: 16px;
   line-height: 1.5;
   letter-spacing: -0.32px;
-  color: #707070;
+  color: #5e5e5e;
 }
 .pcard__title {
   margin: 12px 0 0;
@@ -949,7 +949,11 @@
   z-index: 4;
   padding: 8px 16px;
   border-radius: 100px;
-  border: 1px solid #fff;
+  /* frosted dark pill: stays readable on light and dark photos alike */
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(18, 17, 16, 0.5);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   font-weight: 700;
   font-size: 12px;
   line-height: 1.2;
