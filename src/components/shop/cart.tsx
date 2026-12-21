@@ -2,8 +2,8 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 
-export type CartProduct = { id: string; name: string; price: number };
-type Line = CartProduct & { qty: number };
+export type CartProduct = { id: string; name: string; price: number; img?: string };
+export type Line = CartProduct & { qty: number };
 
 type CartApi = {
   count: number;
@@ -11,6 +11,13 @@ type CartApi = {
   add: (p: CartProduct) => Promise<void>;
   /** Increments every time an item lands in the cart (drives the bag pulse). */
   tick: number;
+  lines: Line[];
+  subtotal: number;
+  setQty: (id: string, qty: number) => void;
+  remove: (id: string) => void;
+  clear: () => void;
+  bagOpen: boolean;
+  setBagOpen: (o: boolean) => void;
 };
 
 const CartCtx = createContext<CartApi | null>(null);
@@ -57,8 +64,31 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setTick((t) => t + 1);
   }, []);
 
+  // edits inside the bag are local and instant (no simulated request)
+  const save = useCallback((next: Line[]) => {
+    linesRef.current = next;
+    setLines(next);
+    try {
+      window.localStorage.setItem(KEY, JSON.stringify(next));
+    } catch {
+      /* storage full or blocked: keep the in-memory cart */
+    }
+  }, []);
+  const setQty = useCallback(
+    (id: string, qty: number) =>
+      save(qty <= 0 ? linesRef.current.filter((l) => l.id !== id) : linesRef.current.map((l) => (l.id === id ? { ...l, qty: Math.min(qty, 99) } : l))),
+    [save],
+  );
+  const remove = useCallback((id: string) => save(linesRef.current.filter((l) => l.id !== id)), [save]);
+  const clear = useCallback(() => save([]), [save]);
+  const [bagOpen, setBagOpen] = useState(false);
+
   const count = useMemo(() => lines.reduce((n, l) => n + l.qty, 0), [lines]);
-  const api = useMemo(() => ({ count, add, tick }), [count, add, tick]);
+  const subtotal = useMemo(() => lines.reduce((n, l) => n + l.qty * l.price, 0), [lines]);
+  const api = useMemo(
+    () => ({ count, add, tick, lines, subtotal, setQty, remove, clear, bagOpen, setBagOpen }),
+    [count, add, tick, lines, subtotal, setQty, remove, clear, bagOpen],
+  );
   return <CartCtx.Provider value={api}>{children}</CartCtx.Provider>;
 }
 

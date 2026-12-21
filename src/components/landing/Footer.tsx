@@ -101,7 +101,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="foot-wrap" ref={root}>
+    <footer className="foot-wrap" id="contact" ref={root}>
       <div className="final" data-cta-block>
         <span className="final__glow" data-cta-glow aria-hidden />
         <h2 className="h2 final__title">

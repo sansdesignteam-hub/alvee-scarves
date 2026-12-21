@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useShopFilters, type Filters } from "../shop/filters";
 import gsap from "gsap";
 import { Flip } from "gsap/Flip";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -19,7 +20,6 @@ const PILLS = ["Pashmina", "Square", "Instant"] as const;
 const AUTOPLAY_MS = 4000;
 const COPIES = 3; // clone | real | clone, for a seamless loop
 
-type Filters = { category: string | null; color: string | null; material: string | null };
 
 function Card({ p, clone, hide }: { p: Product; clone?: boolean; hide?: boolean }) {
   return (
@@ -39,7 +39,7 @@ function Card({ p, clone, hide }: { p: Product; clone?: boolean; hide?: boolean 
           <div className="fcard__img">
             <Pic src={p.img} position={p.pos} sizes="(max-width: 767px) 70vw, 240px" alt={clone ? "" : p.name} />
           </div>
-          <AddButton className="fcard__add" product={{ id: p.id, name: p.name, price: p.price }} />
+          <AddButton className="fcard__add" product={{ id: p.id, name: p.name, price: p.price, img: p.img }} />
         </div>
       </div>
       <div className="fcard__meta">
@@ -56,8 +56,7 @@ function Card({ p, clone, hide }: { p: Product; clone?: boolean; hide?: boolean 
 export function Featured() {
   const root = useRef<HTMLElement>(null);
   const track = useRef<HTMLUListElement>(null);
-  const [filters, setFilters] = useState<Filters>({ category: null, color: null, material: null });
-  const [query, setQuery] = useState("");
+  const { filters, query, setFilter, setQuery, clear: clearShared, onBeforeChange } = useShopFilters();
   const [openId, setOpenId] = useState<string | null>(null);
   const [start, setStart] = useState(0);
   const [userPaused, setUserPaused] = useState(false);
@@ -87,21 +86,17 @@ export function Featured() {
     const els = track.current?.querySelectorAll("[data-fcard]");
     if (els?.length) flipState.current = Flip.getState(els, { props: "opacity" });
   };
-  const updateFilter = (key: keyof Filters, v: string | null) => {
-    snapshot();
-    setFilters((f) => ({ ...f, [key]: v }));
-    setStart(0);
-  };
-  const onQuery = (v: string) => {
-    snapshot();
-    setQuery(v);
-    setStart(0);
-  };
-  const clear = () => {
-    snapshot();
-    setFilters({ category: null, color: null, material: null });
-    setQuery("");
-  };
+  // every change (from this row or the nav's filter row) snapshots the cards first, then rewinds the loop
+  useEffect(() => {
+    onBeforeChange(() => {
+      snapshot();
+      setStart(0);
+    });
+    return () => onBeforeChange(null);
+  }, [onBeforeChange]);
+  const updateFilter = (key: keyof Filters, v: string | null) => setFilter(key, v);
+  const onQuery = (v: string) => setQuery(v);
+  const clear = () => clearShared();
 
   useLayoutEffect(() => {
     const t = track.current;

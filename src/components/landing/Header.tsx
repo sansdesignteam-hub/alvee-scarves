@@ -1,16 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { flightDelay } from "../shop/flyToBag";
 import { useCart } from "../shop/cart";
 import { usePillIndicator } from "../ui/usePillIndicator";
-
-const FILTERS = [
-  { id: "categories", label: "Categories", options: ["Pashmina", "Square", "Instant", "Bergo"] },
-  { id: "color", label: "Color", options: ["Blush Pink", "Cream", "Black", "Dusty Rose", "Sage"] },
-  { id: "material", label: "Material", options: ["Voal", "Ceruty", "Silk", "Cotton"] },
-] as const;
+import { useShopFilters, type Filters } from "../shop/filters";
+import { FEATURED_FILTERS } from "../shop/products";
+import { BagSheet, MenuSheet } from "./Panels";
 
 const PILLS = ["Pashmina", "Square", "Instant"] as const;
 
@@ -71,11 +68,13 @@ export function Dropdown({
 
 export function Header() {
   const [openId, setOpenId] = useState<string | null>(null);
-  const [values, setValues] = useState<Record<string, string | null>>({});
-  const [pill, setPill] = useState<string | null>(null);
-  const [query, setQuery] = useState("");
+  const { filters, query, setFilter, setQuery } = useShopFilters();
+  const pill = filters.category && (PILLS as readonly string[]).includes(filters.category) ? filters.category : null;
+  const [draft, setDraft] = useState<string | null>(null); // search text typed here, applied on submit
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuBtn = useRef<HTMLButtonElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
-  const { count, tick } = useCart();
+  const { count, tick, setBagOpen } = useCart();
   const pillsRef = usePillIndicator<HTMLDivElement>(pill);
   const bagRef = useRef<HTMLButtonElement>(null);
 
@@ -93,6 +92,25 @@ export function Header() {
       tl.kill();
     };
   }, [tick]);
+
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
+
+  // nav filters drive the Featured products; bring that section into view so the result is visible
+  // and hand keyboard focus to the matching control there (the nav row hides once the page scrolls)
+  const showResults = (focusSel: string) => {
+    const el = document.getElementById("featured");
+    if (!el) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.setTimeout(() => {
+      const target = el.querySelector<HTMLElement>(".feat__shop") ?? el; // filter row + cards, not the section intro
+      window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 88, behavior: reduce ? "auto" : "smooth" });
+      el.querySelector<HTMLElement>(focusSel)?.focus({ preventScroll: true });
+    }, 120);
+  };
+  const pickFilter = (key: keyof Filters, v: string | null, focusSel: string) => {
+    setFilter(key, v);
+    showResults(focusSel);
+  };
 
   useEffect(() => {
     if (!openId) return;
@@ -115,7 +133,16 @@ export function Header() {
         <div className="nav__bg" aria-hidden />
         <div className="nav__inner">
           <div className="nav__top">
-            <button type="button" className="icon-btn" aria-label="Open menu" data-nav-item>
+            <button
+              type="button"
+              className="icon-btn"
+              aria-label="Open menu"
+              aria-haspopup="dialog"
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen(true)}
+              ref={menuBtn}
+              data-nav-item
+            >
               <img src="/img/icon-menu.svg" alt="" width={28} height={28} />
             </button>
             <a href="#top" className="nav__logo" aria-label="Alvee Scarves home" data-nav-item>
@@ -132,6 +159,8 @@ export function Header() {
                 type="button"
                 className="icon-btn icon-btn--bag"
                 aria-label={count ? `Shopping bag, ${count} item${count > 1 ? "s" : ""}` : "Shopping bag, empty"}
+                aria-haspopup="dialog"
+                onClick={() => setBagOpen(true)}
                 data-nav-item
                 data-bag
                 ref={bagRef}
@@ -148,20 +177,28 @@ export function Header() {
           <div className="nav__filters" data-nav-filters>
             <div className="nav__filters-inner">
               <div className="nav__selects">
-                {FILTERS.map((f) => (
+                {FEATURED_FILTERS.map((f) => (
                   <div key={f.id} className="nav__select" data-nav-item>
                     <Dropdown
                       label={f.label}
                       options={f.options}
-                      value={values[f.id] ?? null}
-                      onChange={(v) => setValues((s) => ({ ...s, [f.id]: v }))}
+                      value={filters[f.id as keyof Filters]}
+                      onChange={(v) => pickFilter(f.id as keyof Filters, v, `button[aria-controls="feat-${f.label.toLowerCase()}"]`)}
                       open={openId === f.id}
                       onOpenChange={(o) => setOpenId(o ? f.id : null)}
                     />
                   </div>
                 ))}
               </div>
-              <form className="nav-field nav-field--search" role="search" aria-label="Search the shop" data-nav-item onSubmit={(e) => e.preventDefault()}>
+              <form className="nav-field nav-field--search" role="search"
+                aria-label="Search the shop"
+                data-nav-item
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (draft !== null) setQuery(draft);
+                  setDraft(null);
+                  showResults("#feat-search");
+                }}>
                 <label htmlFor="site-search" className="sr-only">
                   Search
                 </label>
@@ -169,8 +206,9 @@ export function Header() {
                   id="site-search"
                   type="search"
                   placeholder="Search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
+                  value={draft ?? query}
+                  onChange={(e) => setDraft(e.target.value)}
+                  enterKeyHint="search"
                   autoComplete="off"
                 />
                 <button type="submit" className="nav-field__icon" aria-label="Submit search">
@@ -185,7 +223,7 @@ export function Header() {
                     type="button"
                     className="pill"
                     aria-pressed={pill === p}
-                    onClick={() => setPill(pill === p ? null : p)}
+                    onClick={(e) => pickFilter("category", pill === p ? null : p, `.feat__filters .pill:nth-of-type(${[...e.currentTarget.parentElement!.querySelectorAll(".pill")].indexOf(e.currentTarget) + 1})`)}
                     data-nav-item
                   >
                     {p}
@@ -196,6 +234,8 @@ export function Header() {
           </div>
         </div>
       </header>
+      <MenuSheet open={menuOpen} onClose={closeMenu} opener={menuBtn} />
+      <BagSheet opener={bagRef} />
     </>
   );
 }

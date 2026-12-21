@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Playfair_Display } from "next/font/google";
 import "./globals.css";
+import "./shell.css";
 
 const satoshi = localFont({
   variable: "--font-satoshi",

@@ -79,7 +79,7 @@ function ProductCard({ p, children, variant }: { p: ListProduct; children?: Reac
         )}
       </div>
       <div className="pcard__foot">
-        <AddButton product={{ id: vv ? `${p.id}-${vv.color.replace(".", "").toLowerCase().replace(/\s+/g, "-")}` : p.id, name: vv ? `${p.name} (${vv.color.replace(".", "")})` : p.name, price: p.price }} />
+        <AddButton product={{ id: vv ? `${p.id}-${vv.color.replace(".", "").toLowerCase().replace(/\s+/g, "-")}` : p.id, name: vv ? `${p.name} (${vv.color.replace(".", "")})` : p.name, price: p.price, img: vv ? vv.img : p.img }} />
       </div>
     </article>
   );

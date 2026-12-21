@@ -1,0 +1,318 @@
+/* ───────── Menu & bag sheets (not in Figma: built to the site's own tokens) ───────── */
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+}
+.sheet[data-open] {
+  pointer-events: auto;
+}
+.sheet__scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 5, 5, 0.28);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  transition: opacity 0.45s var(--ease-hover);
+}
+.sheet[data-open] .sheet__scrim {
+  opacity: 1;
+}
+.sheet__panel {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  width: min(440px, calc(100vw - 24px));
+  display: flex;
+  flex-direction: column;
+  padding: 20px 24px 24px;
+  border-radius: 28px;
+  background: #fefefe;
+  box-shadow:
+    0 0 0 1px rgba(5, 5, 5, 0.06),
+    0 30px 60px -20px rgba(5, 5, 5, 0.28);
+  overflow: hidden;
+  visibility: hidden;
+  transition:
+    transform 0.6s var(--ease-hover),
+    visibility 0s linear 0.6s;
+}
+.sheet--menu .sheet__panel {
+  left: 12px;
+  transform: translateX(calc(-100% - 24px));
+}
+.sheet--bag .sheet__panel {
+  right: 12px;
+  transform: translateX(calc(100% + 24px));
+}
+.sheet[data-open] .sheet__panel {
+  transform: none;
+  visibility: visible;
+  transition:
+    transform 0.6s var(--ease-hover),
+    visibility 0s;
+}
+.sheet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+}
+.sheet__eyebrow {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: #6b6b6b;
+}
+.sheet__foot {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid rgba(5, 5, 5, 0.08);
+  font-size: 16px;
+}
+
+/* menu */
+.menu-list {
+  list-style: none;
+  margin: 40px 0 24px;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.menu-list a {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 10px 4px;
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: 12px;
+}
+.menu-list__n {
+  font-size: 14px;
+  color: #6b6b6b;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.3s var(--ease-hover);
+}
+.menu-list__label {
+  font-weight: 500;
+  font-size: clamp(28px, 7vw, 36px);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  transition: translate 0.45s var(--ease-hover);
+}
+.sheet--menu .menu-list li {
+  opacity: 0;
+  translate: -16px 0;
+  transition:
+    opacity 0.45s var(--ease-hover),
+    translate 0.6s var(--ease-hover);
+}
+.sheet--menu[data-open] .menu-list li {
+  opacity: 1;
+  translate: 0 0;
+  transition-delay: calc(0.12s + var(--i) * 0.04s);
+}
+.menu-list a:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .menu-list a:hover .menu-list__label {
+    translate: 8px 0;
+  }
+  .menu-list a:hover .menu-list__n {
+    color: var(--orange);
+  }
+}
+
+/* bag */
+.bag__title {
+  margin: 0;
+  font-weight: 500;
+  font-size: 24px;
+  letter-spacing: -0.03em;
+}
+.bag__count {
+  color: #6b6b6b;
+}
+.bag__empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  color: var(--body);
+}
+.bag__empty p {
+  margin: 0;
+}
+.bag__empty-title {
+  font-weight: 500;
+  font-size: 22px;
+  color: var(--ink);
+}
+.cta-plain,
+.bag__checkout {
+  margin-top: 12px;
+  height: 48px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 100px;
+  background: var(--ink);
+  color: #fff;
+  font: 700 16px/1 var(--font-sans);
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  transition:
+    background-color 0.3s var(--ease-hover),
+    scale 0.2s var(--ease-hover);
+}
+.cta-plain:hover,
+.bag__checkout:hover:not(:disabled) {
+  background: #2a2a2a;
+}
+.cta-plain:active,
+.bag__checkout:active:not(:disabled) {
+  scale: 0.97;
+}
+.cta-plain:focus-visible,
+.bag__checkout:focus-visible,
+.bag__qty button:focus-visible,
+.bag__remove:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+.bag__lines {
+  list-style: none;
+  margin: 20px -24px 0;
+  padding: 0 24px;
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.bag__line {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  gap: 14px;
+  align-items: start;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(5, 5, 5, 0.08);
+}
+.bag__thumb {
+  width: 64px;
+  height: 80px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f3efed;
+}
+.bag__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 15%;
+}
+.bag__info p {
+  margin: 0;
+}
+.bag__name {
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--ink);
+}
+.bag__price {
+  margin-top: 2px !important;
+  font-size: 14px;
+  color: #5e5e5e;
+}
+.bag__qty {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+  padding: 2px;
+  border-radius: 100px;
+  background: var(--pill);
+}
+.bag__qty button {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 100px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.bag__qty button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.bag__qty span {
+  min-width: 24px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.bag__remove {
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  font: 500 14px/1.2 var(--font-sans);
+  color: #5e5e5e;
+  cursor: pointer;
+}
+.bag__foot {
+  padding-top: 16px;
+}
+.bag__total {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 500;
+  font-size: 18px;
+}
+.bag__note {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #6b6b6b;
+}
+.bag__checkout {
+  width: 100%;
+  background: var(--orange);
+}
+.bag__checkout:hover:not(:disabled) {
+  background: #d42f00;
+}
+.bag__checkout:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+@media (max-width: 767px) {
+  .sheet__panel {
+    top: 8px;
+    bottom: 8px;
+    width: calc(100vw - 16px);
+    padding: 16px 18px 20px;
+    border-radius: 24px;
+  }
+  .sheet--menu .sheet__panel {
+    left: 8px;
+  }
+  .sheet--bag .sheet__panel {
+    right: 8px;
+  }
+  .bag__lines {
+    margin: 16px -18px 0;
+    padding: 0 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet__panel,
+  .sheet[data-open] .sheet__panel,
+  .sheet--menu .menu-list li {
+    transition: none;
+  }
+}

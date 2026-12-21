@@ -13,6 +13,7 @@ import { Collection } from "./Collection";
 import { Seasonal } from "./Seasonal";
 import { Footer } from "./Footer";
 import { CartProvider, useCart } from "../shop/cart";
+import { ShopFilterProvider } from "../shop/filters";
 import { attachMagnets } from "../ui/magnet";
 import { flyToBag } from "../shop/flyToBag";
 
@@ -30,7 +31,9 @@ const BENTO_LAYER_Y_IN_HERO_UNITS = [86.43, 59.9, 0].map((v) => (v * 300.93) / 2
 export function Landing() {
   return (
     <CartProvider>
-      <LandingInner />
+      <ShopFilterProvider>
+        <LandingInner />
+      </ShopFilterProvider>
     </CartProvider>
   );
 }
@@ -472,7 +475,7 @@ function LandingInner() {
   // Hero glass card: the bag only reacts once the cart has really accepted it.
   const onAddToBag = useCallback(() => {
     cart
-      .add({ id: "hero-pick", name: "Alvee Instant", price: 129000 })
+      .add({ id: "hero-pick", name: "Alvee Instant", price: 129000, img: "/img/fp-vanilla.webp" })
       .then(() => flyToBag(document.querySelector(".glass-card__add")))
       .catch(() => {
       const btn = document.querySelector(".glass-card__add");
